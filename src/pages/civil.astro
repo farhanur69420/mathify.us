@@ -1,927 +1,772 @@
 ---
 import Main from '../layouts/Main.astro';
 const title = "Civil Engineering";
-const description = "Free civil engineering lecture guides — RC design, traffic engineering, and more. Interactive simulations, calculators, and worked examples.";
+const description = "Free civil engineering lecture guides — RC design, structural analysis, geotechnical, traffic, water resources and environmental engineering. Interactive simulations, calculators, and worked examples.";
+
+/*
+  HOW TO LINK A NEW PAGE
+  Find the topic below and set its "href" (and optionally "desc"). A topic with href: null
+  renders as a greyed "Soon" row; with an href it becomes a live card. Counts and progress
+  bars update automatically. To add a topic, append { "title": "...", "desc": null, "href": null }.
+  Suggested URL pattern: /civil/<course-id>/<topic-slug>
+*/
+const courses = [
+  {
+    "id": "cee330",
+    "code": "CEE 330",
+    "title": "Structural Analysis and Design I",
+    "cr": 3,
+    "disc": "structural",
+    "guide": "/civil/cee330",
+    "topics": [
+      {
+        "title": "Determinacy & Stability",
+        "desc": "Counting formulas, equations of condition, and when counting lies.",
+        "href": "/civil/cee330/determinacy-stability"
+      },
+      {
+        "title": "Influence Lines",
+        "desc": "Reactions, shear and moment ILs, Müller-Breslau, wheel trains.",
+        "href": "/civil/cee330/influence-lines"
+      },
+      {
+        "title": "Arches & Cables",
+        "desc": "Funicular shapes, three-hinged arch, cable sag and tension.",
+        "href": "/civil/cee330/arches-cables"
+      },
+      {
+        "title": "Critical Load Positions",
+        "desc": "Sawtooth reactions and shears, ΔR / ΔV, average-load criterion.",
+        "href": "/civil/cee330/critical-load-positions"
+      },
+      {
+        "title": "Moving Loads",
+        "desc": "Moment envelope, absolute maximum shear and moment.",
+        "href": "/civil/cee330/moving-loads"
+      },
+      {
+        "title": "Wind & Earthquake Loads",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Approximate Analysis of Indeterminate Structures",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Elastic Strain Energy & Virtual Work",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Deflections by Virtual Work: Beams, Trusses, Frames",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "cee330l",
+    "code": "CEE 330L",
+    "title": "Structural Analysis and Design Lab",
+    "cr": 1,
+    "disc": "structural",
+    "guide": null,
+    "topics": [
+      {
+        "title": "Direct Stiffness Method: Algorithms",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Truss Analysis with Software: Roof & Bridge",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Frame Analysis with Software",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "cee335",
+    "code": "CEE 335",
+    "title": "Reinforced Concrete Design I",
+    "cr": 3,
+    "disc": "structural",
+    "guide": null,
+    "topics": [
+      {
+        "title": "Lecture 1: Introduction to Concrete & Steel",
+        "desc": "Materials fundamentals, 6 calculators, 6 animations.",
+        "href": "/civil/rc-chapter1"
+      },
+      {
+        "title": "Workbook Ch. 1: Working Stress Design",
+        "desc": "Transformed section method, k & j, 3 worked problems.",
+        "href": "/civil/rc-working-stress"
+      },
+      {
+        "title": "Workbook Ch. 2: Materials",
+        "desc": "All 17 sections: cement, aggregates, mix design, steel, fibers.",
+        "href": "/cee-chapter2.html"
+      },
+      {
+        "title": "Workbook Ch. 3: Design Philosophy & Fundamental Assumptions",
+        "desc": "ACI code logic, axial behavior, elastic beam bending.",
+        "href": "/chapter3-concrete.html"
+      },
+      {
+        "title": "Lecture 3: Fundamental Assumptions of RC Theory",
+        "desc": "Plane sections, strain compatibility, stress block evolution.",
+        "href": "/civil/lecture-3"
+      },
+      {
+        "title": "Workbook Ch. 4: Flexural Analysis & Design of Beams",
+        "desc": "Whitney block, failure modes, ρ limits, Mn and Rn aids.",
+        "href": "/chapter4-concrete.html"
+      },
+      {
+        "title": "ACI Design Criteria",
+        "desc": "Reference page for ACI design criteria.",
+        "href": "/civil/aci-design-criteria"
+      },
+      {
+        "title": "Doubly Reinforced & T-Beams (USD)",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Shear & Diagonal Tension",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Bond & Anchorage",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "One-Way Slabs",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Two-Way Slabs: ACI Coefficients, DDM, Equivalent Frame",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Strip Method for Slabs",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "cee335l",
+    "code": "CEE 335L",
+    "title": "Reinforced Concrete Design Lab",
+    "cr": 1,
+    "disc": "structural",
+    "guide": "/civil/cee335l/",
+    "topics": [
+      {
+        "title": "ETABS Building Model Build Spec",
+        "desc": "10-storey RC frame: grid, sections, loads, BNBC 2020 seismic and wind, AutoCAD set.",
+        "href": "/civil/etabs-building-model"
+      },
+      {
+        "title": "Design of Building Components: Stairs, Water Tanks",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Slab Bridge & Deck Girder Bridge Design",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Balanced Cantilever Bridge Design",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "cee430",
+    "code": "CEE 430",
+    "title": "Reinforced Concrete Design II",
+    "cr": 3,
+    "disc": "structural",
+    "guide": null,
+    "topics": [
+      {
+        "title": "Column Design",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Interaction Diagrams: Uniaxial Bending",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Reciprocal Load Method: Biaxial Bending",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Foundations: Individual & Combined Footings",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Rafts & Pile Caps",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Retaining Walls",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Concrete Building Systems",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Seismic Detailing",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Structural Forms",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Shear Walls",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Introduction to Prestressed Concrete",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "cee340",
+    "code": "CEE 340",
+    "title": "Advanced Foundation Engineering",
+    "cr": 3,
+    "disc": "geotech",
+    "guide": "/civil/cee340",
+    "topics": [
+      {
+        "title": "Introduction & Review",
+        "desc": "Phase relations, classification, effective stress, permeability, Mohr–Coulomb.",
+        "href": "/civil/cee340/introduction-review"
+      },
+      {
+        "title": "Soil Investigation Techniques",
+        "desc": "Boring, sampling, SPT corrections, CPT, vane shear.",
+        "href": "/civil/cee340/soil-investigation"
+      },
+      {
+        "title": "Design of Shallow Foundations",
+        "desc": "Terzaghi & Meyerhof, water table cases, eccentric loading.",
+        "href": "/civil/cee340/shallow-foundations"
+      },
+      {
+        "title": "Design of Deep Foundations",
+        "desc": "Piles in sand and clay, group efficiency, negative skin friction.",
+        "href": "/civil/cee340/deep-foundations"
+      },
+      {
+        "title": "Settlement Computations",
+        "desc": "Consolidation, OCR, e–logσ′, time rate.",
+        "href": "/civil/cee340/settlement"
+      },
+      {
+        "title": "Lateral Earth Pressure",
+        "desc": "At-rest, active, passive; Rankine and Coulomb.",
+        "href": "/civil/cee340/lateral-earth-pressure"
+      },
+      {
+        "title": "Earth Retaining Structures",
+        "desc": "Overturning, sliding, bearing, middle-third rule.",
+        "href": "/civil/cee340/retaining-walls"
+      },
+      {
+        "title": "Slope Stability",
+        "desc": "Infinite slopes, Taylor, OMS vs Bishop, Chattogram 2017.",
+        "href": "/civil/cee340/slope-stability"
+      },
+      {
+        "title": "Worked Example: Modified Bishop",
+        "desc": "Example 8 step by step with a slice simulator.",
+        "href": "/civil/cee340/bishop-example"
+      }
+    ]
+  },
+  {
+    "id": "cee350",
+    "code": "CEE 350",
+    "title": "Traffic Analysis and Design",
+    "cr": 3,
+    "disc": "transport",
+    "guide": "/civil/transportation",
+    "topics": [
+      {
+        "title": "Traffic Analysis & Design",
+        "desc": "Flow theory, PHF, Webster timing, LOS, trip generation, mode split.",
+        "href": "/civil/traffic-design"
+      },
+      {
+        "title": "Transportation Engineering Hub",
+        "desc": "Lesson index, key formulas, calculator index.",
+        "href": "/civil/transportation"
+      }
+    ]
+  },
+  {
+    "id": "cee460",
+    "code": "CEE 460",
+    "title": "Groundwater Hydraulics",
+    "cr": 3,
+    "disc": "water",
+    "guide": null,
+    "topics": [
+      {
+        "title": "Physical Properties of Groundwater & Aquifers",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Fundamental Equations of Porous Media Flow",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Mass Transport",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Well Hydraulics & Pumping Test Analysis",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Groundwater in the Hydrologic Cycle",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Groundwater Quality & Contamination",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "cee271l",
+    "code": "CEE 271L",
+    "title": "Environmental Engineering Lab I",
+    "cr": 1,
+    "disc": "environmental",
+    "guide": null,
+    "topics": [
+      {
+        "title": "Basic Chemistry & Chemical Calculations",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Physical Parameters: pH, Conductivity, Turbidity, Color, TDS",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Chemical Parameters: Chloride, DO, BOD, COD",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Biological Parameter: Fecal Coliform",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Lab Methods, Interpretation & Natural Water Quality Control",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "env373",
+    "code": "ENV 373",
+    "title": "Environmental Impact Assessment",
+    "cr": 3,
+    "disc": "environmental",
+    "guide": null,
+    "topics": [
+      {
+        "title": "Concepts of Environmental & Social Impact Assessment",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Project Cycle & Scoping",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "IEE and EIA",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Impact Identification: Matrix, Network, Checklist, Modeling",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Environmental Indices & Indicators: Air, Water, Land, Biota",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Impact Prediction & Assessment by Medium",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Visual, Social & Cultural Impacts",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Decision Methods: Weighting, Scaling, Ranking, Decision Matrix",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "People's Participation",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Mitigation Measures",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Environmental Monitoring",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Preparing TOR & the EIA Report",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "cee110",
+    "code": "CEE 110",
+    "title": "Computer Aided Drawing (CAD) for Engineers",
+    "cr": 3,
+    "disc": "tools",
+    "guide": null,
+    "topics": [
+      {
+        "title": "Lettering, Numbering & Headings",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Plane Geometry",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Projection: Solid Geometry & Orthographic",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Development & True Shape: Cube, Pyramid, Cone, Prism",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Sections & True Shape",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Isometric & Oblique Drawing",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Plan, Elevation & Section of Structures",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Reinforcement Details: Beams, Columns, Slabs, Stairs",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Introduction to AutoCAD",
+        "desc": null,
+        "href": null
+      }
+    ]
+  },
+  {
+    "id": "phy107l",
+    "code": "PHY 107L",
+    "title": "Physics Lab I",
+    "cr": 1,
+    "disc": "tools",
+    "guide": null,
+    "topics": [
+      {
+        "title": "Measurements & Statistical Error",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Force Table",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Atwood Machine",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Hooke's Law",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Mass-Spring Oscillation",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Simple Pendulum",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Compound Pendulum",
+        "desc": null,
+        "href": null
+      },
+      {
+        "title": "Static Equilibrium",
+        "desc": null,
+        "href": null
+      }
+    ]
+  }
+];
+
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'structural', label: 'Structural' },
+  { key: 'geotech', label: 'Geotechnical' },
+  { key: 'transport', label: 'Transportation' },
+  { key: 'water', label: 'Water resources' },
+  { key: 'environmental', label: 'Environmental' },
+  { key: 'tools', label: 'Drawing & labs' },
+];
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const liveTotal = courses.reduce((n, c) => n + c.topics.filter(t => t.href).length, 0);
+const soonTotal = courses.reduce((n, c) => n + c.topics.filter(t => !t.href).length, 0);
 ---
 <Main title={title} description={description} activeNav="civil">
 
 <style>
-  .civil-page { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+  .civil-page { max-width: 1040px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
 
-  /* HERO */
-  .hero { text-align: center; padding: 3.5rem 0 3rem; }
+  .hero { text-align: center; padding: 3rem 0 1.5rem; }
   .hero h1 {
     font-family: 'Space Mono', monospace;
     font-size: clamp(1.8rem, 5vw, 2.8rem);
-    font-weight: 700;
-    color: var(--teal);
-    letter-spacing: -.01em;
-    margin-bottom: 1rem;
+    font-weight: 700; color: var(--teal);
+    letter-spacing: -.01em; margin-bottom: 1rem;
   }
-  .hero p { color: var(--txt2); font-size: .95rem; max-width: 480px; margin: 0 auto; }
+  .hero p { color: var(--txt2); font-size: .95rem; max-width: 520px; margin: 0 auto; }
+  .stats { display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem; font-size: .75rem; color: var(--txt2); }
+  .stats b { display: block; font-family: 'Space Mono', monospace; font-size: 1.3rem; color: var(--txt); }
 
-  /* PILLS */
-  .features {
-    display: flex; flex-wrap: wrap; justify-content: center;
-    gap: .75rem; margin: 2.5rem 0 3.5rem;
+  .tools {
+    display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
+    margin: 2rem 0 1rem;
   }
-  .pill {
-    display: flex; align-items: center; gap: .5rem;
-    background: var(--surf); border: 1px solid var(--bdr);
-    border-radius: 99px; padding: .45rem 1rem;
-    font-size: .75rem; color: var(--txt2);
+  .tools input[type=search] {
+    flex: 1 1 220px; background: var(--surf); border: 1px solid var(--bdr); color: var(--txt);
+    border-radius: 8px; padding: .6rem .9rem; font: inherit; font-size: .85rem;
   }
-  .pill span { font-size: 1rem; }
+  .tools input[type=search]:focus { outline: none; border-color: var(--teal); }
+  .chip {
+    background: var(--surf); border: 1px solid var(--bdr); color: var(--txt2);
+    border-radius: 99px; padding: .4rem .9rem; font: inherit; font-size: .75rem; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--teal); }
+  .chip.on { background: var(--teal); border-color: var(--teal); color: var(--bg); font-weight: 600; }
+  .toggle { display: flex; align-items: center; gap: .4rem; font-size: .75rem; color: var(--txt2); }
 
-  /* SECTION LABEL */
-  .section-label {
-    font-family: 'Space Mono', monospace;
-    font-size: .65rem; letter-spacing: .16em;
-    text-transform: uppercase; color: var(--amb);
-    margin-bottom: 1.5rem;
-    display: flex; align-items: center; gap: .75rem;
-  }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--bdr); }
-  .section-link { order: 3; color: var(--teal); text-decoration: none;
-    border: 1px solid var(--bdr); border-radius: 99px; padding: .18rem .6rem;
-    letter-spacing: .08em; white-space: nowrap; }
-  .section-link:hover { border-color: var(--teal); }
-
-  /* CHAPTER CARDS */
-  .chapter-grid { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 3.5rem; }
-
-  .chapter-card {
-    background: var(--surf); border: 1px solid var(--bdr);
-    border-radius: 10px; overflow: hidden;
-    transition: border-color .2s;
-  }
-  .chapter-card:hover { border-color: var(--tline); }
-
-  .card-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.4rem 1.6rem 0;
-  }
-  .card-title-row { display: flex; align-items: center; gap: .75rem; }
-  .card-icon { font-size: 1.4rem; }
-  .card-title {
-    font-family: 'Space Mono', monospace;
-    font-size: .95rem; font-weight: 700; color: var(--txt); margin: 0;
-  }
-  .card-sub { font-size: .72rem; color: var(--txt2); margin-top: .15rem; }
-
-  .live-badge {
-    font-family: 'Space Mono', monospace;
-    font-size: .6rem; font-weight: 700;
-    letter-spacing: .1em; text-transform: uppercase;
-    color: var(--teal); background: var(--tdim);
-    border: 1px solid var(--tline);
-    padding: .25rem .65rem; border-radius: 99px;
-    white-space: nowrap;
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }
+  .jump a {
+    font-family: 'Space Mono', monospace; font-size: .65rem; letter-spacing: .06em;
+    color: var(--teal); background: var(--tdim); border: 1px solid var(--tline);
+    border-radius: 6px; padding: .2rem .55rem; text-decoration: none;
   }
 
-  .card-desc { padding: .6rem 1.6rem .4rem; font-size: .82rem; color: var(--txt2); }
-
-  .topics-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: .35rem; padding: .6rem 1.6rem;
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 1.1rem; align-items: start; }
+  .course {
+    background: var(--surf); border: 1px solid var(--bdr); border-radius: 10px;
+    padding: 1.1rem 1.2rem .5rem; scroll-margin-top: 90px; transition: border-color .2s;
   }
-  .topic { display: flex; align-items: baseline; gap: .5rem; font-size: .72rem; color: var(--txt2); }
-  .topic-num { font-family: 'Space Mono', monospace; font-size: .62rem; color: var(--mut); min-width: 1.4rem; }
-  .topic.star .topic-num { color: var(--amb); }
-  .topic.star { color: var(--txt); }
-
-  .card-footer {
-    padding: 1.2rem 1.6rem 1.4rem;
-    border-top: 1px solid var(--bdr); margin-top: .8rem;
+  .course:hover { border-color: var(--tline); }
+  .course header { padding-bottom: .8rem; border-bottom: 1px solid var(--bdr); }
+  .code {
+    font-family: 'Space Mono', monospace; font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+    color: var(--amb); margin-right: .6rem;
   }
-  .card-link {
-    display: inline-flex; align-items: center; gap: .4rem;
-    font-size: .78rem; font-weight: 600; color: var(--teal);
-    text-decoration: none; letter-spacing: .02em;
-    transition: opacity .2s;
-  }
-  .card-link:hover { opacity: .75; }
+  .cr { font-size: .68rem; color: var(--mut); }
+  .course h3 { font-family: 'Space Mono', monospace; font-size: .98rem; color: var(--txt); margin: .5rem 0 .6rem; line-height: 1.35; }
+  .meta { display: flex; align-items: center; gap: .7rem; font-size: .7rem; color: var(--txt2); }
+  .prog { width: 80px; height: 5px; border-radius: 3px; background: var(--bdr); overflow: hidden; }
+  .prog i { display: block; height: 100%; background: var(--teal); }
+  .guide { margin-left: auto; color: var(--teal); text-decoration: none; border: 1px solid var(--bdr); border-radius: 99px; padding: .15rem .6rem; white-space: nowrap; }
+  .guide:hover { border-color: var(--teal); }
 
-  /* FAQ CARD */
+  .course ul { list-style: none; margin: 0; padding: .3rem 0; }
+  .course li { border-bottom: 1px solid var(--bdr); }
+  .course li:last-child { border-bottom: 0; }
+  li.live a { display: block; padding: .6rem .4rem; border-radius: 6px; text-decoration: none; }
+  li.live a:hover { background: var(--tdim); }
+  li.live .t { display: block; font-size: .85rem; font-weight: 600; color: var(--txt); }
+  li.live .d { display: block; font-size: .72rem; color: var(--txt2); margin-top: .1rem; }
+  li.soon { display: flex; justify-content: space-between; gap: .6rem; padding: .55rem .4rem; font-size: .8rem; color: var(--mut); }
+  .tag { font-size: .58rem; text-transform: uppercase; letter-spacing: .1em; border: 1px dashed var(--bdr); border-radius: 4px; padding: .05rem .4rem; align-self: center; white-space: nowrap; }
+
+  .hidden { display: none !important; }
+  .empty { display: none; text-align: center; color: var(--txt2); padding: 2.5rem 0; font-size: .85rem; }
+
   .faq-card {
-    background: var(--surf); border: 1px solid var(--bdr);
-    border-radius: 10px; padding: 1.6rem;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 1rem; flex-wrap: wrap;
-    margin-bottom: 3.5rem;
-    transition: border-color .2s;
+    display: block; margin-top: 2rem; padding: 1.1rem 1.3rem; text-decoration: none;
+    background: var(--surf); border: 1px solid var(--bdr); border-radius: 10px; transition: border-color .2s;
   }
   .faq-card:hover { border-color: var(--tline); }
-  .faq-left { display: flex; align-items: center; gap: 1rem; }
-  .faq-icon { font-size: 1.6rem; }
-  .faq-title { font-family: 'Space Mono', monospace; font-size: .9rem; font-weight: 700; color: var(--txt); }
-  .faq-desc { font-size: .75rem; color: var(--txt2); margin-top: .2rem; }
-
-  @media (max-width: 600px) {
-    .civil-page { padding: 2rem 1.25rem 4rem; }
-    .hero { padding: 2rem 0 2rem; }
-    .card-header { flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1.2rem 1.2rem 0; }
-    .topics-grid { grid-template-columns: 1fr 1fr; padding: .6rem 1.2rem; }
-    .card-desc { padding: .6rem 1.2rem .4rem; }
-    .card-footer { padding: 1rem 1.2rem 1.2rem; }
-  }
+  .faq-card b { display: block; font-family: 'Space Mono', monospace; font-size: .9rem; color: var(--txt); }
+  .faq-card span { font-size: .75rem; color: var(--txt2); }
 </style>
 
 <div class="civil-page">
 
   <div class="hero">
     <h1>Civil Engineering</h1>
-    <p>Focused lecture guides with simulations, solved problems, and visual explanations. No fluff.</p>
+    <p>Focused lecture guides with simulations, solved problems, and visual explanations. Organized by course.</p>
+    <div class="stats">
+      <div><b>{liveTotal}</b>guides live</div>
+      <div><b>{soonTotal}</b>topics planned</div>
+      <div><b>{courses.length}</b>courses</div>
+    </div>
   </div>
 
-  <div class="features">
-    <div class="pill"><span>&#9881;&#65039;</span> Interactive Simulations</div>
-    <div class="pill"><span>&#128221;</span> Step-by-Step Solutions</div>
-    <div class="pill"><span>&#127891;</span> Worked Problems</div>
-    <div class="pill"><span>&#128218;</span> Formula Sheets</div>
+  <div class="tools">
+    <input type="search" id="civil-q" placeholder="Search topics or course codes" aria-label="Search topics" />
+    {filters.map((f, i) => <button class={`chip${i === 0 ? ' on' : ''}`} data-f={f.key} type="button">{f.label}</button>)}
+    <label class="toggle"><input type="checkbox" id="civil-live" /> Live only</label>
   </div>
 
-  <!-- ── DESIGN OF CONCRETE STRUCTURES ── -->
-  <div class="section-label">Design of Concrete Structures &mdash; 15th Edition Workbook</div>
-
-  <div class="chapter-grid">
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#127963;</span>
-          <div>
-            <h2 class="card-title">RC Design &mdash; Ch. 1</h2>
-            <div class="card-sub">Working Stress Design &amp; Transformed Section Method</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Cracked section analysis, the k &amp; j method, beam geometry, and design from scratch. Interactive simulations and 3 fully worked problems.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Why Reinforced Concrete</div>
-        <div class="topic"><span class="topic-num">02</span>Mix Design &amp; Unit Weights</div>
-        <div class="topic"><span class="topic-num">03</span>Loads &amp; Safety Factors</div>
-        <div class="topic"><span class="topic-num">04</span>Beam Geometry &amp; Cover</div>
-        <div class="topic"><span class="topic-num">05</span>Three Stages of Loading</div>
-        <div class="topic"><span class="topic-num">06</span>Transformed Section Method</div>
-        <div class="topic"><span class="topic-num">07</span>WSD Analysis (k &amp; j)</div>
-        <div class="topic"><span class="topic-num">08</span>WSD Design Procedure</div>
-        <div class="topic"><span class="topic-num">09</span>Worked Problems (3)</div>
-        <div class="topic"><span class="topic-num">10</span>Formula Sheet</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/rc-working-stress" class="card-link">Open Chapter 1 Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#9881;&#65039;</span>
-          <div>
-            <h2 class="card-title">RC Design &mdash; Ch. 2</h2>
-            <div class="card-sub">Materials &mdash; All 17 Sections</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Darwin, Dolan &amp; Nilson 15th Ed. All 17 sections with analogies, canvas simulations, sliders, and 4 quick-check quizzes.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">2.1</span>Introduction</div>
-        <div class="topic"><span class="topic-num">2.2</span>Cement &amp; Hydration</div>
-        <div class="topic"><span class="topic-num">2.3</span>Aggregates</div>
-        <div class="topic"><span class="topic-num">2.4</span>w/c Ratio &amp; Mix Design</div>
-        <div class="topic"><span class="topic-num">2.5</span>Placing &amp; Curing</div>
-        <div class="topic"><span class="topic-num">2.6</span>Quality Control</div>
-        <div class="topic"><span class="topic-num">2.7</span>Admixtures</div>
-        <div class="topic"><span class="topic-num">2.8</span>Compression &amp; Stress-Strain</div>
-        <div class="topic"><span class="topic-num">2.9</span>Tensile Strength</div>
-        <div class="topic"><span class="topic-num">2.10</span>Combined Stress</div>
-        <div class="topic"><span class="topic-num">2.11</span>Shrinkage &amp; Creep</div>
-        <div class="topic"><span class="topic-num">2.12</span>High-Strength Concrete</div>
-        <div class="topic"><span class="topic-num">2.13</span>Steel for Concrete</div>
-        <div class="topic"><span class="topic-num">2.14</span>Reinforcing Bars</div>
-        <div class="topic"><span class="topic-num">2.15</span>Welded Wire Reinforcement</div>
-        <div class="topic"><span class="topic-num">2.16</span>Prestressing Steels</div>
-        <div class="topic"><span class="topic-num">2.17</span>Fiber Reinforcement</div>
-      </div>
-      <div class="card-footer">
-        <a href="/cee-chapter2.html" class="card-link">Open Chapter 2 Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128210;</span>
-          <div>
-            <h2 class="card-title">RC Design &mdash; Ch. 3</h2>
-            <div class="card-sub">Design Philosophy &amp; Fundamental Assumptions</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">All 6 sections &mdash; design philosophy, ACI code logic, the 4 core RC assumptions, axial load behavior, and elastic beam bending &mdash; with interactive calculators and 3 quizzes.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">3.1</span>Introduction to Design</div>
-        <div class="topic"><span class="topic-num">3.2</span>Members &amp; Sections</div>
-        <div class="topic"><span class="topic-num">3.3</span>Theory, Codes &amp; Practice</div>
-        <div class="topic"><span class="topic-num">3.4</span>Fundamental Assumptions</div>
-        <div class="topic"><span class="topic-num">3.5</span>Behavior Under Axial Loads</div>
-        <div class="topic"><span class="topic-num">3.6</span>Bending of Homogeneous Beams</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Column Load Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Bending Stress Visualizer</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3 Quick-Check Quizzes</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>ACI Load Factor Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/chapter3-concrete.html" class="card-link">Open Chapter 3 Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128268;</span>
-          <div>
-            <h2 class="card-title">RC Design &mdash; Ch. 4</h2>
-            <div class="card-sub">Flexural Analysis &amp; Design of Beams</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Whitney stress block, beam failure modes, &rho; limits, M<sub>n</sub> calculator, R<sub>n</sub> design aids &mdash; all 7 sections with live canvas diagrams, 4 quizzes, and interactive calculators.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">4.1</span>Introduction &amp; Design Goals</div>
-        <div class="topic"><span class="topic-num">4.2</span>RC Beam Behavior (3 Stages)</div>
-        <div class="topic"><span class="topic-num">4.3</span>Whitney Stress Block</div>
-        <div class="topic"><span class="topic-num">4.4</span>Failure Modes &amp; &phi; Factors</div>
-        <div class="topic"><span class="topic-num">4.5</span>&rho; Limits &amp; ACI Rules</div>
-        <div class="topic"><span class="topic-num">4.6</span>Analysis &amp; Design Procedure</div>
-        <div class="topic"><span class="topic-num">4.7</span>R<sub>n</sub> Design Aid Tables</div>
-        <div class="topic"><span class="topic-num">4.8</span>R<sub>n</sub>&ndash;&rho; Chart</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3-Stage Beam Visualizer</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live M<sub>n</sub> Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>&rho; Limits Visualizer</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>4 Quick-Check Quizzes</div>
-      </div>
-      <div class="card-footer">
-        <a href="/chapter4-concrete.html" class="card-link">Open Chapter 4 Guide &rarr;</a>
-      </div>
-    </div>
-
+  <div class="jump">
+    {courses.map(c => <a href={`#${c.id}`}>{c.code}</a>)}
   </div>
 
-  <!-- ── DESIGN PROJECT ── -->
-  <div class="section-label">Structural Design Project &mdash; ETABS + AutoCAD</div>
-
-  <div class="chapter-grid">
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#127959;&#65039;</span>
-          <div>
-            <h2 class="card-title">Building Model Build Spec</h2>
-            <div class="card-sub">10-storey RC frame &mdash; model it, check it, draw it</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">A complete, executable spec for the ETABS model and the AutoCAD drawing set: grid and story data, sections, load patterns and the four required combinations, BNBC 2020 seismic and wind parameters, and three hand checks worked all the way to numbers. Every value re-derives from your own A, B and C.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Grid &amp; Story Data</div>
-        <div class="topic"><span class="topic-num">02</span>Materials &amp; Sections</div>
-        <div class="topic"><span class="topic-num">03</span>Column Layout</div>
-        <div class="topic"><span class="topic-num">04</span>Loads &amp; Assignment</div>
-        <div class="topic"><span class="topic-num">05</span>Load Combinations</div>
-        <div class="topic"><span class="topic-num">06</span>Seismic &amp; Wind Parameters</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Check: Column Axial</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Check: Beam AB Moments</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Check: Base Shear</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live Parametric Recalc</div>
-        <div class="topic"><span class="topic-num">07</span>Curtailment &amp; Detailing</div>
-        <div class="topic"><span class="topic-num">08</span>AutoCAD Drawing Set</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/etabs-building-model" class="card-link">Open Build Spec &rarr;</a>
-      </div>
-    </div>
-
+  <div class="grid">
+    {courses.map(c => {
+      const live = c.topics.filter(t => t.href).length;
+      const n = c.topics.length;
+      return (
+        <section class="course" id={c.id} data-disc={c.disc}>
+          <header>
+            <div><span class="code">{c.code}</span><span class="cr">{c.cr} cr</span></div>
+            <h3>{c.title}</h3>
+            <div class="meta">
+              <span class="prog" aria-label={`${live} of ${n} topics live`}><i style={`width:${Math.round(100 * live / n)}%`}></i></span>
+              <span>{live}/{n} live</span>
+              {c.guide && <a class="guide" href={c.guide}>Course guide &rarr;</a>}
+            </div>
+          </header>
+          <ul>
+            {c.topics.map(t => t.href ? (
+              <li class="live"><a href={t.href}><span class="t">{t.title}</span>{t.desc && <span class="d">{t.desc}</span>}</a></li>
+            ) : (
+              <li class="soon" data-planned={`/civil/${c.id}/${slug(t.title)}`}><span class="t">{t.title}</span><span class="tag">Soon</span></li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
   </div>
+  <p class="empty" id="civil-empty">No topics match.</p>
 
-  <!-- ── NAZMUL ISLAM LECTURES ── -->
-  <div class="section-label">Mr. Mohammad Nazmul Islam &mdash; CEE335 Lectures</div>
-
-  <div class="chapter-grid">
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#127979;</span>
-          <div>
-            <h2 class="card-title">Introduction to Concrete &amp; Steel</h2>
-            <div class="card-sub">Chapter 1 &mdash; Materials Fundamentals</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">What concrete is, how it&rsquo;s made, what governs its strength, and why steel is its ideal reinforcing partner. Includes 6 interactive calculators and 6 canvas animations.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>What is Reinforced Concrete?</div>
-        <div class="topic"><span class="topic-num">02</span>Concrete Constituents &amp; Cement</div>
-        <div class="topic"><span class="topic-num">03</span>Water-Cement Ratio</div>
-        <div class="topic"><span class="topic-num">04</span>Compressive Strength f&prime;c</div>
-        <div class="topic"><span class="topic-num">05</span>Modulus of Elasticity E<sub>c</sub></div>
-        <div class="topic"><span class="topic-num">06</span>Steel Reinforcement</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>RC Beam Animation</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Hydration Animation</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Stress-Strain Curves</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>6 Interactive Calculators</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/rc-chapter1" class="card-link">Open Lecture 1 Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128210;</span>
-          <div>
-            <h2 class="card-title">Fundamental Assumptions of RC Theory</h2>
-            <div class="card-sub">Lecture 3 &mdash; Design Philosophy</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Plane sections, strain compatibility, crack formation, and the evolution of the stress block. The theoretical bedrock of every RC calculation.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Plane Sections Assumption</div>
-        <div class="topic"><span class="topic-num">02</span>Strain Compatibility</div>
-        <div class="topic"><span class="topic-num">03</span>Crack Formation &amp; Behavior</div>
-        <div class="topic"><span class="topic-num">04</span>Stress Block Evolution</div>
-        <div class="topic"><span class="topic-num">05</span>Whitney Stress Block</div>
-        <div class="topic"><span class="topic-num">06</span>Design vs Analysis</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/lecture-3" class="card-link">Open Lecture 3 Guide &rarr;</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ── TRANSPORTATION ENGINEERING ── -->
-  <div class="section-label">Transportation Engineering &mdash; CEE350</div>
-
-  <div class="chapter-grid">
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128678;</span>
-          <div>
-            <h2 class="card-title">Traffic Analysis &amp; Design</h2>
-            <div class="card-sub">Signal Timing, LOS, Trip Generation &amp; Mode Split</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Traffic flow theory, PHF calculator, Webster&rsquo;s signal timing, delay &amp; LOS, queue analysis, gravity model, and mode split &mdash; with animated simulations and 20+ practice problems.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Traffic Engineering Basics</div>
-        <div class="topic"><span class="topic-num">02</span>Road Classification</div>
-        <div class="topic"><span class="topic-num">03</span>Flow, Density &amp; Speed</div>
-        <div class="topic"><span class="topic-num">04</span>Intersection Types</div>
-        <div class="topic"><span class="topic-num">05</span>Signal Phasing &amp; Timing</div>
-        <div class="topic"><span class="topic-num">06</span>Green Splits &amp; Offsets</div>
-        <div class="topic"><span class="topic-num">07</span>Saturation Flow Rate</div>
-        <div class="topic"><span class="topic-num">08</span>Lane Capacity</div>
-        <div class="topic"><span class="topic-num">09</span>Delay &amp; Level of Service</div>
-        <div class="topic"><span class="topic-num">10</span>Trip Generation</div>
-        <div class="topic"><span class="topic-num">11</span>Trip Distribution</div>
-        <div class="topic"><span class="topic-num">12</span>Mode Split</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>PHF Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Signal Timing Simulator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Queue Analysis Tool</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>20+ Practice Problems</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/traffic-design" class="card-link">Open Traffic Engineering Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128390;</span>
-          <div>
-            <h2 class="card-title">Transportation Engineering Hub</h2>
-            <div class="card-sub">Section overview &amp; all lessons</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">The transportation engineering landing page &mdash; all lessons, key formulas (Webster&rsquo;s C&sub0;, SSD, flow-density), and calculator index in one place.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Traffic Flow Theory</div>
-        <div class="topic"><span class="topic-num">02</span>Webster&rsquo;s Signal Formula</div>
-        <div class="topic"><span class="topic-num">03</span>Sight Distance (SSD)</div>
-        <div class="topic"><span class="topic-num">04</span>Gravity Model</div>
-        <div class="topic"><span class="topic-num">05</span>Mode Split</div>
-        <div class="topic"><span class="topic-num">06</span>All Lesson Index</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/transportation" class="card-link">Open Transportation Hub &rarr;</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ── CEE335L — ETABS LAB ── -->
-  <div class="section-label">Structural Analysis Lab &mdash; CEE335L (THK)</div>
-
-  <div class="chapter-grid">
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#127963;</span>
-          <div>
-            <h2 class="card-title">CEE335L &mdash; RC Design Lab</h2>
-            <div class="card-sub">ETABS · BNBC · ACI · AASHTO · 11 Class Days</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Industry-standard ETABS software for modelling RC buildings and bridges. Covers beam analysis, bridge portal frames with AASHTO HL-93 loads, and multi-story frames with BNBC wind and seismic loads.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">D1</span>ETABS Intro &amp; Setup</div>
-        <div class="topic"><span class="topic-num">D2</span>Beam Modelling &amp; Analysis</div>
-        <div class="topic"><span class="topic-num">D3</span>Beam Practice</div>
-        <div class="topic"><span class="topic-num">D4</span>Bridge Portal &amp; AASHTO</div>
-        <div class="topic"><span class="topic-num">D5</span>Bridge Portal Continued</div>
-        <div class="topic"><span class="topic-num">D7</span>Multi-Story Building Frame</div>
-        <div class="topic"><span class="topic-num">D8</span>Wind &amp; Seismic (BNBC)</div>
-        <div class="topic"><span class="topic-num">D9</span>Practice: Building Frame</div>
-        <div class="topic"><span class="topic-num">D10</span>Practice Continued</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>BNBC Load Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>ETABS Step Checklists</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Quick-Check Quizzes</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee335l/" class="card-link">Open CEE335L Course Hub &rarr;</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ── CEE340 — ADVANCED FOUNDATION ENGINEERING ── -->
-  <div class="section-label">CEE 340 &mdash; Advanced Foundation Engineering<a class="section-link" href="/civil/cee340">Course guide &rarr;</a></div>
-
-  <div class="chapter-grid">
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#129517;</span>
-          <div>
-            <h2 class="card-title">Introduction &amp; Review</h2>
-            <div class="card-sub">The CEE 240 Foundations &mdash; Day 1</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">The five ideas every later chapter rests on: phase relations, classification, the effective stress principle, permeability and Mohr&ndash;Coulomb strength &mdash; plus a map of where each one reappears. Start here if anything downstream stops making sense.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>What the Course Is About</div>
-        <div class="topic"><span class="topic-num">02</span>Soil as Three Phases</div>
-        <div class="topic"><span class="topic-num">03</span>Classification &amp; Drainage</div>
-        <div class="topic"><span class="topic-num">04</span>Effective Stress &sigma;' = &sigma; &minus; u</div>
-        <div class="topic"><span class="topic-num">05</span>Permeability &amp; Seepage</div>
-        <div class="topic"><span class="topic-num">06</span>Mohr&ndash;Coulomb Strength</div>
-        <div class="topic"><span class="topic-num">07</span>Stress Increase with Depth</div>
-        <div class="topic"><span class="topic-num">08</span>Where Each Idea Reappears</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Phase Relations Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Effective Stress Profile</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/introduction-review" class="card-link">Open Introduction &amp; Review &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#127964;&#65039;</span>
-          <div>
-            <h2 class="card-title">Lateral Earth Pressure</h2>
-            <div class="card-sub">At-Rest, Active &amp; Passive &mdash; Rankine &amp; Coulomb (Ch. 7)</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Why a wall's soil pressure depends entirely on which way it moves. K&#8320;, K<sub>a</sub>, K<sub>p</sub>, cohesion &amp; tension cracks, groundwater effects, and a live calculator with pressure diagrams.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Why Pressure Isn&rsquo;t Fixed</div>
-        <div class="topic"><span class="topic-num">02</span>At-Rest Pressure K&#8320;</div>
-        <div class="topic"><span class="topic-num">03</span>Active Pressure K&#8336;</div>
-        <div class="topic"><span class="topic-num">04</span>Passive Pressure K&#8346;</div>
-        <div class="topic"><span class="topic-num">05</span>Cohesion &amp; Tension Crack</div>
-        <div class="topic"><span class="topic-num">06</span>Groundwater Effects</div>
-        <div class="topic"><span class="topic-num">07</span>Sloped Backfill &amp; Coulomb</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live Pressure Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>2 Worked Examples</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Quick-Check Quiz</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/lateral-earth-pressure" class="card-link">Open Lateral Earth Pressure Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#129521;</span>
-          <div>
-            <h2 class="card-title">Earth Retaining Structures</h2>
-            <div class="card-sub">Retaining Wall Design &amp; Stability Checks (Ch. 8)</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">The three ways a wall loses &mdash; overturning, sliding, bearing failure &mdash; and how to prove none of them happen. Wall types, preliminary sizing, the middle-third rule, and a live factor-of-safety calculator with a scaled cross-section.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Three Ways a Wall Loses</div>
-        <div class="topic"><span class="topic-num">02</span>The Four Wall Types</div>
-        <div class="topic"><span class="topic-num">03</span>Preliminary Dimensions</div>
-        <div class="topic"><span class="topic-num">04</span>Five Failure Modes</div>
-        <div class="topic"><span class="topic-num">05</span>Check 1 &mdash; Overturning</div>
-        <div class="topic"><span class="topic-num">06</span>Check 2 &mdash; Sliding</div>
-        <div class="topic"><span class="topic-num">07</span>Check 3 &mdash; Bearing</div>
-        <div class="topic"><span class="topic-num">08</span>Eccentricity &amp; Middle Third</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live Stability Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Full Worked Example</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Shear Key &amp; Design Fixes</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>4 Quick-Check Questions</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/retaining-walls" class="card-link">Open Retaining Walls Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#127956;&#65039;</span>
-          <div>
-            <h2 class="card-title">Slope Stability</h2>
-            <div class="card-sub">Infinite Slopes, Taylor&rsquo;s Number &amp; Method of Slices (Ch. 11)</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Why rain collapses slopes, and how to compute it. Infinite slopes with and without seepage, failure modes, OMS vs. Bishop&rsquo;s method, a live critical-circle search, and the 2017 Chattogram landslides worked through with the real measured soil data.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>The Tug of War</div>
-        <div class="topic"><span class="topic-num">02</span>Factor of Safety</div>
-        <div class="topic"><span class="topic-num">03</span>Infinite Slopes</div>
-        <div class="topic"><span class="topic-num">04</span>Seepage &amp; Pore Pressure</div>
-        <div class="topic"><span class="topic-num">05</span>Finite Slope Failure Modes</div>
-        <div class="topic"><span class="topic-num">06</span>Taylor&rsquo;s Stability Number</div>
-        <div class="topic"><span class="topic-num">07</span>Method of Slices</div>
-        <div class="topic"><span class="topic-num">08</span>OMS vs. Bishop&rsquo;s</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Critical Circle Search</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Infinite Slope Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Chattogram 2017 Case Study</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>4 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/slope-stability" class="card-link">Open Slope Stability Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128300;</span>
-          <div>
-            <h2 class="card-title">Worked Example &mdash; Modified Bishop</h2>
-            <div class="card-sub">Example 8 solved step by step, with a slice simulator</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">One exam-style problem taken completely apart: a 12.7 m two-layer slope with seepage and a slip circle cutting both soils. Geometry set-up, the full slice table, one slice worked in detail, the iteration converging, and three sanity checks on the answer.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>The Problem</div>
-        <div class="topic"><span class="topic-num">02</span>What &ldquo;Long Term&rdquo; Changes</div>
-        <div class="topic"><span class="topic-num">03</span>Pin Down the Circle</div>
-        <div class="topic"><span class="topic-num">04</span>Cut It Into Slices</div>
-        <div class="topic"><span class="topic-num">05</span>One Slice, in Full</div>
-        <div class="topic"><span class="topic-num">06</span>The Driving Force</div>
-        <div class="topic"><span class="topic-num">07</span>Why Bishop Iterates</div>
-        <div class="topic"><span class="topic-num">08</span>Convergence</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Click-a-Slice Simulator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live Slice Table</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Three Sanity Checks</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/bishop-example" class="card-link">Open Worked Example 8 &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#8595;&#65039;</span>
-          <div>
-            <h2 class="card-title">Settlement Computations</h2>
-            <div class="card-sub">Consolidation, OCR &amp; Time Rate</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Why differential settlement, not total, breaks buildings. The three components, the e&ndash;log&sigma;' curve, normally vs. overconsolidated clay, and how long it all takes &mdash; with a settlement calculator that picks the right case automatically.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Total vs. Differential</div>
-        <div class="topic"><span class="topic-num">02</span>The Three Components</div>
-        <div class="topic"><span class="topic-num">03</span>Immediate Settlement</div>
-        <div class="topic"><span class="topic-num">04</span>How Clay Consolidates</div>
-        <div class="topic"><span class="topic-num">05</span>NC vs. Overconsolidated</div>
-        <div class="topic"><span class="topic-num">06</span>Time Rate &amp; Drainage Path</div>
-        <div class="topic"><span class="topic-num">07</span>Secondary Compression</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Settlement Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Time Rate Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live e&ndash;log&sigma;' Diagram</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/settlement" class="card-link">Open Settlement Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128301;</span>
-          <div>
-            <h2 class="card-title">Soil Investigation Techniques</h2>
-            <div class="card-sub">Boring, Sampling, SPT, CPT &amp; Vane Shear (Ch. 2)</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Where every soil parameter in the other chapters actually comes from. Boring depth and spacing, sampler disturbance and area ratio, the full SPT correction chain, and CPT vs. vane shear &mdash; with a live N &rarr; N&#8326;&#8320; &rarr; (N&#8321;)&#8326;&#8320; &rarr; &phi;' calculator.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Why Investigate</div>
-        <div class="topic"><span class="topic-num">02</span>Phases of Investigation</div>
-        <div class="topic"><span class="topic-num">03</span>Depth, Number &amp; Spacing</div>
-        <div class="topic"><span class="topic-num">04</span>Boring Methods</div>
-        <div class="topic"><span class="topic-num">05</span>Sampling &amp; Area Ratio</div>
-        <div class="topic"><span class="topic-num">06</span>The SPT &amp; Corrections</div>
-        <div class="topic"><span class="topic-num">07</span>CPT &amp; Vane Shear</div>
-        <div class="topic"><span class="topic-num">08</span>The Boring Log</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>SPT Correction Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/soil-investigation" class="card-link">Open Soil Investigation Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#127959;&#65039;</span>
-          <div>
-            <h2 class="card-title">Design of Shallow Foundations</h2>
-            <div class="card-sub">Bearing Capacity &mdash; Terzaghi &amp; Meyerhof (Ch. 3)</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Failure modes, Terzaghi's theory, the general bearing capacity equation with shape and depth factors, all three water table cases, and eccentric loading &mdash; with a calculator that shows which of the three terms is carrying the load.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Two Criteria, Not One</div>
-        <div class="topic"><span class="topic-num">02</span>Foundation Types</div>
-        <div class="topic"><span class="topic-num">03</span>Three Failure Modes</div>
-        <div class="topic"><span class="topic-num">04</span>Terzaghi's Theory</div>
-        <div class="topic"><span class="topic-num">05</span>General BC Equation</div>
-        <div class="topic"><span class="topic-num">06</span>Water Table Cases</div>
-        <div class="topic"><span class="topic-num">07</span>Net, Gross &amp; Allowable</div>
-        <div class="topic"><span class="topic-num">08</span>Eccentric Loading</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Bearing Capacity Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/shallow-foundations" class="card-link">Open Shallow Foundations Guide &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#129693;</span>
-          <div>
-            <h2 class="card-title">Design of Deep Foundations</h2>
-            <div class="card-sub">Piles &mdash; End Bearing, Skin Friction &amp; Groups (Ch. 11)</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">When shallow foundations run out. Load transfer, critical depth in sand, the &alpha; method in clay, group efficiency and negative skin friction &mdash; with a calculator showing the tip/shaft split flip as you change soil type.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>When Shallow Fails</div>
-        <div class="topic"><span class="topic-num">02</span>Classifying Piles</div>
-        <div class="topic"><span class="topic-num">03</span>How a Pile Carries Load</div>
-        <div class="topic"><span class="topic-num">04</span>Piles in Sand</div>
-        <div class="topic"><span class="topic-num">05</span>The &alpha; Method (Clay)</div>
-        <div class="topic"><span class="topic-num">06</span>Pile Groups &amp; Efficiency</div>
-        <div class="topic"><span class="topic-num">07</span>Negative Skin Friction</div>
-        <div class="topic"><span class="topic-num">08</span>The Pile Load Test</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Pile Capacity Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee340/deep-foundations" class="card-link">Open Deep Foundations Guide &rarr;</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ── CEE330 — STRUCTURAL ANALYSIS AND DESIGN-I ── -->
-  <div class="section-label">CEE 330 &mdash; Structural Analysis and Design-I<a class="section-link" href="/civil/cee330">Course guide &rarr;</a></div>
-
-  <div class="chapter-grid">
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128207;</span>
-          <div>
-            <h2 class="card-title">Determinacy &amp; Stability</h2>
-            <div class="card-sub">Week 1 &mdash; the two questions you ask first</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Will it stand up, and can equilibrium alone give the forces? The counting formulas for beams, frames and trusses, equations of condition, and the three ways a structure passes the count and still falls down.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>The Three-Legged Stool</div>
-        <div class="topic"><span class="topic-num">02</span>What Equilibrium Can&rsquo;t Do</div>
-        <div class="topic"><span class="topic-num">03</span>Beams &amp; Frames: 3m+r&minus;3j&minus;c</div>
-        <div class="topic"><span class="topic-num">04</span>Trusses: m+r&minus;2j</div>
-        <div class="topic"><span class="topic-num">05</span>Equations of Condition</div>
-        <div class="topic"><span class="topic-num">06</span>When Counting Lies</div>
-        <div class="topic"><span class="topic-num">07</span>Why Indeterminacy Helps</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>13 Standard Structures</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live Determinacy Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee330/determinacy-stability" class="card-link">Open Determinacy &amp; Stability &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128225;</span>
-          <div>
-            <h2 class="card-title">Influence Lines</h2>
-            <div class="card-sub">Weeks 2&ndash;3 &mdash; when the load won&rsquo;t stay put</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">The diagram a moving load demands. Building ILs for reactions, shear and moment from first principles, M&uuml;ller-Breslau&rsquo;s shortcut, and using them for point loads, partial UDLs and wheel trains &mdash; with a draggable unit load that traces the line as you move it.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>The Question SFDs Can&rsquo;t Answer</div>
-        <div class="topic"><span class="topic-num">02</span>What an IL Actually Is</div>
-        <div class="topic"><span class="topic-num">03</span>Building One From Scratch</div>
-        <div class="topic"><span class="topic-num">04</span>The Three Shapes</div>
-        <div class="topic"><span class="topic-num">05</span>M&uuml;ller-Breslau</div>
-        <div class="topic"><span class="topic-num">06</span>Point Loads &amp; UDLs</div>
-        <div class="topic"><span class="topic-num">07</span>Wheel Trains</div>
-        <div class="topic"><span class="topic-num">08</span>ILs for Trusses</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Draggable Unit Load</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live IL Tracing</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee330/influence-lines" class="card-link">Open Influence Lines &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#127753;</span>
-          <div>
-            <h2 class="card-title">Arches &amp; Cables</h2>
-            <div class="card-sub">Week 1 &mdash; the shape that refuses to bend</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Why a hanging chain, turned upside down, becomes an arch that carries its load in pure compression. Funicular shapes, the three-hinged arch and its horizontal thrust, normal thrust and radial shear at a section, and cable sag, tension and length &mdash; with a simulator that collapses the moment diagram to zero as you switch shapes.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Why Curve a Beam?</div>
-        <div class="topic"><span class="topic-num">02</span>The Hanging Chain</div>
-        <div class="topic"><span class="topic-num">03</span>Cable Sag &amp; Tension</div>
-        <div class="topic"><span class="topic-num">04</span>The Three-Hinged Arch</div>
-        <div class="topic"><span class="topic-num">05</span>Horizontal Thrust H = wL&sup2;/8h</div>
-        <div class="topic"><span class="topic-num">06</span>Forces at a Section</div>
-        <div class="topic"><span class="topic-num">07</span>The Thrust Line</div>
-        <div class="topic"><span class="topic-num">08</span>When an Arch Does Bend</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Arch vs Beam Simulator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Cable Sag Calculator</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee330/arches-cables" class="card-link">Open Arches &amp; Cables &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128642;</span>
-          <div>
-            <h2 class="card-title">Critical Load Positions</h2>
-            <div class="card-sub">Weeks 2&ndash;3 &mdash; where to park the train</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">A wheel train can stop anywhere, so the real question is <em>where</em> is it worst. Why reactions and shears climb in a sawtooth and drop off a cliff, the change formulas &Delta;R and &Delta;V, loads rolling on and off the span, and the average-load criterion for maximum moment &mdash; with a locomotive you can drive across a 60 ft girder.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Why Position Is the Problem</div>
-        <div class="topic"><span class="topic-num">02</span>The Sawtooth</div>
-        <div class="topic"><span class="topic-num">03</span>&Delta;R = &Sigma;Pd&#8321;/L &minus; P&#8321;</div>
-        <div class="topic"><span class="topic-num">04</span>Loads Rolling On</div>
-        <div class="topic"><span class="topic-num">05</span>Shear at a Section</div>
-        <div class="topic"><span class="topic-num">06</span>Loads Running Off the Span</div>
-        <div class="topic"><span class="topic-num">07</span>&Delta;M = I &minus; D</div>
-        <div class="topic"><span class="topic-num">08</span>Criterion W&#8321;/a = W&#8322;/b = W/L</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Drive-the-Locomotive Sim</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live Sawtooth Plot</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>4 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee330/critical-load-positions" class="card-link">Open Critical Load Positions &rarr;</a>
-      </div>
-    </div>
-
-    <div class="chapter-card">
-      <div class="card-header">
-        <div class="card-title-row">
-          <span class="card-icon">&#128667;</span>
-          <div>
-            <h2 class="card-title">Moving Loads</h2>
-            <div class="card-sub">Week 4 &mdash; how bad can it get <em>anywhere</em>?</div>
-          </div>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-      <p class="card-desc">Influence lines find the worst case at a section you choose; this finds the worst case in the whole beam. The moment envelope, absolute maximum shear, and the resultant-bisection rule for absolute maximum moment &mdash; including the signed eccentricity everyone drops and the short spans where the rule quietly fails &mdash; with a draggable wheel train and a live candidate table.</p>
-      <div class="topics-grid">
-        <div class="topic"><span class="topic-num">01</span>Move the Section Too</div>
-        <div class="topic"><span class="topic-num">02</span>The Moment Envelope</div>
-        <div class="topic"><span class="topic-num">03</span>Absolute Max Shear</div>
-        <div class="topic"><span class="topic-num">04</span>The Bisection Rule</div>
-        <div class="topic"><span class="topic-num">05</span>Signed Eccentricity</div>
-        <div class="topic"><span class="topic-num">06</span>Testing Every Axle</div>
-        <div class="topic"><span class="topic-num">07</span>When the Rule Breaks</div>
-        <div class="topic"><span class="topic-num">08</span>Is Midspan Good Enough?</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Draggable Wheel Train</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>Live Envelope &amp; Candidates</div>
-        <div class="topic star"><span class="topic-num">&#9733;</span>3 Worked Examples</div>
-      </div>
-      <div class="card-footer">
-        <a href="/civil/cee330/moving-loads" class="card-link">Open Moving Loads &rarr;</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- FAQ CARD -->
-  <div class="section-label">Frequently Asked Questions</div>
-
-  <a href="/faq" style="text-decoration:none;">
-    <div class="faq-card">
-      <div class="faq-left">
-        <span class="faq-icon">&#10067;</span>
-        <div>
-          <div class="faq-title">Frequently Asked Questions (FAQ)</div>
-          <div class="faq-desc">Why does concrete fail in tension? What&rsquo;s the 10&times; rule? Visual answers to core concepts.</div>
-        </div>
-      </div>
-      <span class="live-badge">LIVE</span>
-    </div>
+  <a class="faq-card" href="/faq">
+    <b>Frequently Asked Questions</b>
+    <span>Why does concrete fail in tension? What&rsquo;s the 10&times; rule? Visual answers to core concepts.</span>
   </a>
 
 </div>
+
+<script is:inline>
+  (function () {
+    var q = document.getElementById('civil-q'), lo = document.getElementById('civil-live'),
+        empty = document.getElementById('civil-empty'), f = 'all',
+        cards = [].slice.call(document.querySelectorAll('.course'));
+    function run() {
+      var s = q.value.trim().toLowerCase(), any = false;
+      cards.forEach(function (c) {
+        var okD = f === 'all' || c.dataset.disc === f, hit = 0,
+            codeHit = s && c.querySelector('.code').textContent.toLowerCase().indexOf(s) > -1;
+        c.querySelectorAll('li').forEach(function (li) {
+          var ok = (!s || codeHit || li.textContent.toLowerCase().indexOf(s) > -1) &&
+                   (!lo.checked || li.classList.contains('live'));
+          li.classList.toggle('hidden', !ok); if (ok) hit++;
+        });
+        var show = okD && hit > 0; c.classList.toggle('hidden', !show); if (show) any = true;
+      });
+      empty.style.display = any ? 'none' : 'block';
+    }
+    q.addEventListener('input', run); lo.addEventListener('change', run);
+    document.querySelectorAll('.chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); f = b.dataset.f; run();
+      });
+    });
+  })();
+</script>
 
 </Main>
