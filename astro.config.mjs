@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel/serverless';
+import vercel from '@astrojs/vercel';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -46,7 +46,7 @@ export default defineConfig({
     // Stale copy of traffic-design (same page minus the practice exam), deleted.
     '/cee350-traffic-analysis.html': '/civil/traffic-design',
   },
-  output: 'hybrid',
+  output: 'static',
   adapter: vercel(),
   build: {
     assets: 'assets',
