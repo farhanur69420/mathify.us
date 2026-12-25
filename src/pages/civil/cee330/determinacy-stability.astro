@@ -31,7 +31,7 @@ import '../../../styles/chapter.css'
     <li><a href="#sec-geometric">When Counting Lies</a></li>
     <li><a href="#sec-why-care">Why Indeterminacy Is Usually Good</a></li>
     <li><a href="#sec-examples">Worked Examples</a></li>
-    <li><a href="#sec-quiz">Quick Reference &amp; Quiz</a></li>
+    <li><a href="#sec-quiz">Quick Reference &amp; Quick Check</a></li>
   </ol>
 </nav>
 
@@ -111,6 +111,18 @@ import '../../../styles/chapter.css'
   <div class="core">
     <span>Core Idea</span>
     <p>A beam is just a frame that happens to be straight. The single formula \( i = 3m + r - 3j - c \) handles cantilevers, continuous beams, portal frames and arches alike &mdash; you never need a separate rule.</p>
+  </div>
+  <div class="live-class">
+    <h3>Try it in class: the portal frame</h3>
+    <p>Change the supports and the hinge. Guess the degree of indeterminacy first, then step through the count.</p>
+    <label>Bases <select id="lc-base"><option value="3">Fixed</option><option value="2">Pinned</option></select></label>
+    <label><input type="checkbox" id="lc-hinge"> Hinge at mid-beam</label>
+    <svg viewBox="0 0 220 130" width="220" role="img" aria-label="Portal frame" fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M40 110V30H180V110"/><circle id="lc-dot" cx="110" cy="30" r="6" fill="var(--bg)"/><path id="lc-sup"/>
+    </svg>
+    <label>Your guess for i <input type="number" id="lc-guess"></label>
+    <ol id="lc-steps" aria-live="polite"></ol>
+    <button type="button" id="lc-next">Next step</button>
   </div>
 </section>
 
@@ -388,6 +400,42 @@ import '../../../styles/chapter.css'
   <a href="/civil">&larr; Back to Civil Engineering</a>
   <a href="/civil/cee330/influence-lines">Next: Influence Lines &rarr;</a>
 </footer>
+
+<style>
+  .live-class { border: 1px solid var(--bdr); border-radius: 10px; padding: 1rem; margin-top: 1.5rem; }
+  .live-class label, .live-class svg { display: block; margin: .6rem 0; max-width: 100%; }
+  .live-class ol { padding-left: 1.4rem; }
+</style>
+
+<script is:inline>
+(function () {
+  var $ = function (id) { return document.getElementById('lc-' + id); }, shown = 0, steps;
+  function reset() {
+    var h = $('hinge').checked, each = +$('base').value;
+    var m = h ? 4 : 3, j = h ? 5 : 4, r = 2 * each, c = h ? 1 : 0, i = 3 * m + r - 3 * j - c;
+    steps = [
+      'Members: two columns and ' + (h ? 'two beam halves' : 'one beam') + ', so m = ' + m + '. Each carries 3 internal unknowns: 3m = ' + 3 * m + '.',
+      'Reactions: each base gives ' + each + (each === 3 ? ' (H, V, M)' : ' (H, V)') + ', so r = ' + r + '. Total unknowns = ' + (3 * m + r) + '.',
+      'Joints: j = ' + j + '. Each gives 3 equilibrium equations: 3j = ' + 3 * j + '.',
+      h ? 'The hinge tells us the moment there is zero: one extra equation, c = 1.' : 'No internal release, so c = 0.',
+      'i = ' + 3 * m + ' + ' + r + ' - ' + 3 * j + ' - ' + c + ' = ' + i + (i ? '. We need ' + i + ' compatibility equation(s).' : '. Statics alone solves it.')
+    ];
+    steps.answer = i; shown = 0; $('steps').textContent = ''; $('next').disabled = false;
+    $('dot').style.display = h ? '' : 'none';
+    $('sup').setAttribute('d', each === 3 ? 'M24 112H56M164 112H196' : 'M40 110L28 126H52ZM180 110L168 126H192Z');
+  }
+  function add(text) { var li = document.createElement('li'); li.textContent = text; $('steps').appendChild(li); }
+  $('next').addEventListener('click', function () {
+    add(steps[shown++]);
+    if (shown === steps.length) {
+      var g = $('guess').value;
+      if (g !== '') add(+g === steps.answer ? 'Your guess was right.' : 'You guessed ' + g + '. Check which of m, r, j or c you counted differently.');
+      $('next').disabled = true;
+    }
+  });
+  $('base').addEventListener('change', reset); $('hinge').addEventListener('change', reset); reset();
+})();
+</script>
 
 <script is:inline>
 (function(){

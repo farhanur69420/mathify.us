@@ -598,6 +598,11 @@ const filters = [
   { key: 'tools', label: 'Drawing & labs' },
 ];
 
+const spring = ['cee110','cee271l','cee330l','cee430','cee460','env373','phy107l'];
+const groups = [
+  { title: 'Spring 2027: current courses of Farhanur Rahman', list: courses.filter(c => spring.includes(c.id)) },
+  { title: 'Other courses', list: courses.filter(c => !spring.includes(c.id)) },
+];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const liveTotal = courses.reduce((n, c) => n + c.topics.filter(t => t.href).length, 0);
 const soonTotal = courses.reduce((n, c) => n + c.topics.filter(t => !t.href).length, 0);
@@ -671,6 +676,8 @@ const soonTotal = courses.reduce((n, c) => n + c.topics.filter(t => !t.href).len
   li.soon { display: flex; justify-content: space-between; gap: .6rem; padding: .55rem .4rem; font-size: .8rem; color: var(--mut); }
   .tag { font-size: .58rem; text-transform: uppercase; letter-spacing: .1em; border: 1px dashed var(--bdr); border-radius: 4px; padding: .05rem .4rem; align-self: center; white-space: nowrap; }
 
+  .term h2 { font-size: 1.15rem; color: var(--txt); margin: 2rem 0 .2rem; }
+  .term > p { font-size: .75rem; color: var(--txt2); margin-bottom: 1rem; }
   .hidden { display: none !important; }
   .empty { display: none; text-align: center; color: var(--txt2); padding: 2.5rem 0; font-size: .85rem; }
 
@@ -702,11 +709,15 @@ const soonTotal = courses.reduce((n, c) => n + c.topics.filter(t => !t.href).len
   </div>
 
   <div class="jump">
-    {courses.map(c => <a href={`#${c.id}`}>{c.code}</a>)}
+    {groups.flatMap(g => g.list).map(c => <a href={`#${c.id}`}>{c.code}</a>)}
   </div>
 
+  {groups.map(g => (
+  <div class="term">
+  <h2>{g.title}</h2>
+  <p>{g.list.length} courses, {g.list.reduce((n, c) => n + c.cr, 0)} credits</p>
   <div class="grid">
-    {courses.map(c => {
+    {g.list.map(c => {
       const live = c.topics.filter(t => t.href).length;
       const n = c.topics.length;
       return (
@@ -731,6 +742,8 @@ const soonTotal = courses.reduce((n, c) => n + c.topics.filter(t => !t.href).len
       );
     })}
   </div>
+  </div>
+  ))}
   <p class="empty" id="civil-empty">No topics match.</p>
 
   <a class="faq-card" href="/faq">
@@ -756,6 +769,9 @@ const soonTotal = courses.reduce((n, c) => n + c.topics.filter(t => !t.href).len
           li.classList.toggle('hidden', !ok); if (ok) hit++;
         });
         var show = okD && hit > 0; c.classList.toggle('hidden', !show); if (show) any = true;
+      });
+      document.querySelectorAll('.term').forEach(function (t) {
+        t.classList.toggle('hidden', !t.querySelector('.course:not(.hidden)'));
       });
       empty.style.display = any ? 'none' : 'block';
     }
