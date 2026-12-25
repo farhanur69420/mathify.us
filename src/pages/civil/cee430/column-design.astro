@@ -1,0 +1,365 @@
+---
+import Base from '../../../layouts/Base.astro'
+import '../../../styles/chapter.css'
+---
+<Base title="CEE 430: Column Design" description="A live lecture on short reinforced concrete columns under axial load: load sharing, design strength, spirals, sizing and ties (ACI 318-08).">
+
+<header class="hd">
+  <div class="hd-tag">CEE 430 &middot; Reinforced Concrete Design II &middot; Lecture 1</div>
+  <h1>Column Design</h1>
+  <p class="hd-sub">Short columns under axial load, to ACI 318-08, in US units (1 kip = 1000 lb, 1 ksi = 1000 psi). Go top to bottom and commit to every guess before you open the answer. You need beam design from CEE 335.</p>
+</header>
+
+<nav class="toc"><h3>Today</h3><ol>
+  <li><a href="#open">The problem we can't solve yet</a></li>
+  <li><a href="#c1">Who carries the load?</a></li>
+  <li><a href="#c2">How much may we use?</a></li>
+  <li><a href="#c3">Why wrap a spiral?</a></li>
+  <li><a href="#c4">Size it and tie it</a></li>
+  <li><a href="#back">The problem, solved</a></li>
+  <li><a href="#play">Exam playbook</a></li>
+  <li><a href="#sheet">Formula sheet</a></li>
+</ol></nav>
+
+<section class="sec" id="open">
+  <div class="sec-h"><span class="sec-n">00</span><h2>The problem we can't solve yet</h2></div>
+  <p class="lead">An interior ground-floor column in a braced building carries a dead load of 250 kip and a live load of 150 kip. Its clear height is 10 ft, k = 1, and the end moments are negligible (take M1/M2 = 0). We have 4000 psi concrete and Grade 60 bars. <strong>How big is it, what steel goes in it, and how far apart are the ties?</strong></p>
+  <p>Write down a guess for the side of a square column. We'll come back to it.</p>
+  <p><label>My guess (in) <input type="number" class="in"></label></p>
+</section>
+
+<section class="sec" id="words">
+  <div class="sec-h"><span class="sec-n">&middot;</span><h2>Our symbols and bars</h2></div>
+  <p>f′<sub>c</sub> is the concrete's specified compressive strength. f<sub>y</sub> is the yield stress of the longitudinal bars and f<sub>yt</sub> that of the ties or spiral. A<sub>g</sub> is the gross area of the section, A<sub>st</sub> the total area of longitudinal steel, and A<sub>sp</sub> the area of the spiral bar. h is a square column's side or a circular column's diameter. D and L are the dead and live loads. P<sub>o</sub> is the <em>squash load</em>: what the column could carry under a perfectly centred load.</p>
+  <p class="read">Bar     #3    #4    #6    #7    #8    #9    #10   #11
+Dia in  0.375 0.500 0.750 0.875 1.000 1.128 1.270 1.410
+A  in²  0.11  0.20  0.44  0.60  0.79  1.00  1.27  1.56</p>
+</section>
+
+<section class="sec" id="c1">
+  <div class="sec-h"><span class="sec-n">01</span><h2>Who carries the load?</h2></div>
+  <p>A beam that is overloaded usually sags and cracks first. A column carries everything above it, and if it crushes, floors come down with it. So before we design one, we need to know what is inside it doing the work: concrete and steel, side by side.</p>
+  <div class="predict" data-answer="1" data-why="They are bonded, so both shorten by the same strain. Grade 60 steel yields at a strain of 60/29000 = 0.00207. Concrete is taken to crush at 0.003. The steel gets there first and keeps holding its yield stress while the concrete catches up.">
+    <p><strong>Predict:</strong> we squash the column slowly. What happens first?</p>
+    <button type="button">The concrete crushes</button><button type="button">The steel yields</button><button type="button">Both at once</button>
+  </div>
+  <p>Push the strain up and watch both stresses. Then try a stronger steel.</p>
+  <p class="small">Fixed here: A<sub>g</sub> = 256 in², f′<sub>c</sub> = 4 ksi.</p>
+  <div class="sim" data-sim="share"></div>
+  <p class="small">The concrete curve here is a simplification: a parabola up to a strain of 0.002, then flat until it crushes at 0.003.</p>
+  <p><strong>Name it:</strong> because the two materials are bonded they have the <em>same strain</em> (strain compatibility), and the column's nominal axial strength P<sub>o</sub> is what each carries when the concrete crushes.</p>
+  <h3>Where P<sub>o</sub> comes from</h3>
+  <div class="stepper" data-steps="d1"></div>
+  <div class="guided" data-guide="g1"></div>
+  <div class="why-matters"><div><strong>Trap: the steel counted twice.</strong> A 16 in square column has A<sub>g</sub> = 256 in². With 8 #8 bars (A<sub>st</sub> = 6.32 in²), the concrete area is 256 − 6.32 = 249.68 in², not 256. Using 256 adds 0.85 × 4 × 6.32 = 21.5 kip of concrete that is not there. <strong>"Why 0.85 f′c and not f′c?"</strong> A cylinder is tested quickly and is small. Concrete cast in a tall column, loaded for years, reaches about 85% of that.</div></div>
+  <div class="core"><span>Core Idea</span><p>My steel and concrete shorten together, so at crushing each carries its own stress on its own area. I subtract the bars from the gross area before I multiply by 0.85 f′c.</p></div>
+</section>
+
+<section class="sec" id="c2">
+  <div class="sec-h"><span class="sec-n">02</span><h2>How much may we use?</h2></div>
+  <p>P<sub>o</sub> assumes a perfectly centred load, the specified strengths and exact dimensions. On site the load sits a little off centre, concrete may be weaker and bars may be misplaced. Which of those would you bet your building against?</p>
+  <div class="predict" data-answer="0" data-why="For a tied column the code allows 0.80 × 0.65 = 0.52 of the theoretical strength.">
+    <p><strong>Predict:</strong> for an ordinary tied column, roughly what fraction of P<sub>o</sub> may we count on?</p>
+    <button type="button">About one half</button><button type="button">About three quarters</button><button type="button">About nine tenths</button>
+  </div>
+  <p>Load this column until it fails the check. Then switch from ties to a spiral.</p>
+  <p class="small">Fixed here: f′<sub>c</sub> = 4 ksi, f<sub>y</sub> = 60 ksi.</p>
+  <div class="sim" data-sim="strength"></div>
+  <p><strong>Name it:</strong> the <em>design strength</em> φP<sub>n,max</sub> must be at least the <em>factored load</em> P<sub>u</sub>: we scale loads up and strength down.</p>
+  <h3>Building the check</h3>
+  <div class="stepper" data-steps="d2"></div>
+  <div class="guided" data-guide="g2"></div>
+  <div class="why-matters"><div><strong>Trap: the wrong pair of factors.</strong> "A circular column with <em>ties</em>" is a tied column: 0.80 and 0.65. Shape does not decide; the transverse steel does. Using 0.85 and 0.75 overstates strength by 0.6375/0.52 − 1 = 22.6%.</div></div>
+  <div class="core"><span>Core Idea</span><p>I factor the loads up, and I cut the squash load down twice: α for accidental eccentricity and φ for uncertainty. Ties or spiral decides which numbers I use.</p></div>
+</section>
+
+<section class="sec" id="c3">
+  <div class="sec-h"><span class="sec-n">03</span><h2>Why wrap a spiral?</h2></div>
+  <p>In earthquake and overload failures, a poorly confined column bursts: the cover falls off, bars buckle outward and the middle turns to rubble. Squashed concrete tries to spread sideways. What if we don't let it?</p>
+  <div class="predict" data-answer="2" data-why="The cover outside the spiral spalls, so the column loses that strength. The confined core gains strength. The code asks for enough spiral that the gain at least replaces the loss.">
+    <p><strong>Predict:</strong> when a spiral column is overloaded, what happens to the concrete outside the spiral?</p>
+    <button type="button">It gets stronger too</button><button type="button">Nothing changes</button><button type="button">It spalls off</button>
+  </div>
+  <p>Open up the pitch (the centre-to-centre spacing of the turns) and compare what is lost with what is gained.</p>
+  <p class="small">Fixed here: core diameter = h − 3 in, f′<sub>c</sub> = 4 ksi, f<sub>yt</sub> = 60 ksi.</p>
+  <div class="sim" data-sim="spiral"></div>
+  <p><strong>Name it:</strong> the <em>spiral ratio</em> ρ<sub>s</sub> is the volume of spiral steel divided by the volume of core it wraps.</p>
+  <h3>Where the 0.45 comes from</h3>
+  <div class="stepper" data-steps="d3"></div>
+  <div class="guided" data-guide="g3"></div>
+  <div class="why-matters"><div><strong>Trap: clear pitch.</strong> ACI limits the <em>clear</em> gap between turns to 1 to 3 in. The s in ρ<sub>s</sub> is centre to centre. With a 3/8 in spiral at s = 2 in, the clear gap is 2 − 0.375 = 1.625 in. The spiral bar must be at least 3/8 in.</div></div>
+  <div class="core"><span>Core Idea</span><p>A spiral squeezes my core so it can replace the cover I lose. That gives warning before collapse, which is why the code rewards it with larger factors.</p></div>
+</section>
+
+<section class="sec" id="c4">
+  <div class="sec-h"><span class="sec-n">04</span><h2>Size it and tie it</h2></div>
+  <p>Checking is easy because the column is given. Design runs backwards: the load is given and we choose the concrete and the steel. A small column saves floor space but needs crowded bars. Where is the limit?</p>
+  <div class="predict" data-answer="1" data-why="The limits are 1% and 8% of the gross area. Below 1%, creep and shrinkage can push the bars towards yield over the years. Above 8%, concrete cannot be placed around the bars. In practice 1% to 4% is comfortable, because lapped splices double the steel locally.">
+    <p><strong>Predict:</strong> what range of steel ratio ρ<sub>g</sub> = A<sub>st</sub>/A<sub>g</sub> does ACI allow?</p>
+    <button type="button">0.1% to 2%</button><button type="button">1% to 8%</button><button type="button">5% to 20%</button>
+  </div>
+  <p>Shrink the column under a fixed load. Watch the steel it demands.</p>
+  <p class="small">Fixed here: f<sub>y</sub> = 60 ksi, #8 bars in the sketch.</p>
+  <div class="sim" data-sim="size"></div>
+  <p><strong>Name it:</strong> we pick a trial ρ<sub>g</sub>, solve for A<sub>g</sub>, round to a buildable size, then solve again for the steel.</p>
+  <h3>Turning the check around</h3>
+  <div class="stepper" data-steps="d4"></div>
+  <h3>Ties: why they are there and how far apart</h3>
+  <p>A long thin bar in compression wants to buckle sideways and push the cover off. Ties hold it in. <strong>"Why three different spacing limits?"</strong> 16 bar diameters stops the longitudinal bar buckling between ties. 48 tie diameters makes sure the tie itself is stiff and strong enough. The least column dimension limits the unconfined height of concrete. The smallest of the three wins.</p>
+  <p>Use #3 ties for bars up to #10, and #4 for #11 and larger. Every corner bar and alternate bar needs a tie corner of 135° or less, and no bar may be more than 6 in clear from a supported one. Cover is 1.5 in, and the clear gap between bars is at least the larger of 1.5 in and 1.5 bar diameters.</p>
+  <h3>Is it really "short"?</h3>
+  <p>A slender column bows, the load gains a lever arm, and the moment grows. Everything today ignores that, so we must check. For a braced frame, ACI lets us ignore it when k l<sub>u</sub>/r ≤ 34 − 12(M1/M2), but not more than 40. For a sway frame the limit is 22. These limits are code rules, not something we derive. l<sub>u</sub> is the clear height, k is the effective length factor (1.0 is safe for a braced column), and M1/M2 is the ratio of the smaller to the larger end moment, positive for single curvature. The radius of gyration r is √(I/A): for a rectangle √(h²/12) = 0.289h, which ACI rounds to 0.3h; for a circle it is D/4.</p>
+  <div class="guided" data-guide="g4"></div>
+  <div class="why-matters"><div><strong>Trap: the story height and the big side.</strong> Use the clear height, not floor to floor, and the dimension in the direction of buckling being checked. A 12 × 24 column is checked about its weak side: r = 0.3 × 12 = 3.6 in.</div></div>
+  <div class="core"><span>Core Idea</span><p>I size from a trial steel ratio, then recompute the steel for the size I actually chose. I finish with bar fit, ties and the slenderness check, or the design is not done.</p></div>
+</section>
+
+<section class="sec" id="back">
+  <div class="sec-h"><span class="sec-n">05</span><h2>The problem, solved</h2></div>
+  <p>Compare with your guess. We have every tool now.</p>
+  <div class="stepper" data-steps="open"></div>
+</section>
+
+<section class="sec" id="play">
+  <div class="sec-h"><span class="sec-n">06</span><h2>Exam playbook</h2></div>
+  <ol>
+    <li>Write P<sub>u</sub>: the larger of 1.4D and 1.2D + 1.6L (gravity loads only).</li>
+    <li>Identify tied or spiral, and write α and φ.</li>
+    <li>Check slenderness.</li>
+    <li>Checking: find φP<sub>n,max</sub> and compare. Designing: trial ρ<sub>g</sub>, find A<sub>g</sub>, round up, recompute A<sub>st</sub>.</li>
+    <li>Check 1% ≤ ρ<sub>g</sub> ≤ 8%, at least 4 bars (6 with a spiral), and that the bars fit.</li>
+    <li>Ties: size and smallest spacing. Spiral: ρ<sub>s</sub>, pitch and clear gap.</li>
+    <li>State the decision in one sentence.</li>
+  </ol>
+  <p>Try each problem on paper before opening it. They get harder.</p>
+  <div id="problems"></div>
+</section>
+
+<section class="sec" id="sheet">
+  <div class="sec-h"><span class="sec-n">07</span><h2>Formula sheet</h2></div>
+  <ul class="sheet">
+    <li>P<sub>o</sub> = 0.85 f′c (A<sub>g</sub> − A<sub>st</sub>) + f<sub>y</sub> A<sub>st</sub> <a href="#c1">derived in 01</a></li>
+    <li>φP<sub>n,max</sub> = α φ P<sub>o</sub>; tied α = 0.80, φ = 0.65; spiral α = 0.85, φ = 0.75 <a href="#c2">02</a></li>
+    <li>ρ<sub>s</sub> = 4A<sub>sp</sub>/(D<sub>c</sub> s); ρ<sub>s,min</sub> = 0.45 (A<sub>g</sub>/A<sub>ch</sub> − 1) f′c/f<sub>yt</sub> <a href="#c3">03</a></li>
+    <li>A<sub>g</sub> = P<sub>u</sub> / {'{'}αφ [0.85 f′c (1 − ρ<sub>g</sub>) + f<sub>y</sub> ρ<sub>g</sub>]{'}'} <a href="#c4">04</a></li>
+    <li>P<sub>u</sub> = larger of 1.4D and 1.2D + 1.6L <a href="#c2">02</a></li>
+    <li>r = 0.3h (rectangle), D/4 (circle) <a href="#c4">04</a></li>
+    <li>Tie spacing = smallest of 16 d<sub>b</sub>, 48 d<sub>tie</sub>, least dimension <a href="#c4">04</a></li>
+    <li>A<sub>st</sub> = (P<sub>u</sub>/(αφ) − 0.85 f′<sub>c</sub> A<sub>g</sub>)/(f<sub>y</sub> − 0.85 f′<sub>c</sub>) <a href="#c4">04</a></li>
+    <li>Steel 1% to 8% of A<sub>g</sub>; at least 4 bars (6 with a spiral); cover 1.5 in; clear bar gap at least 1.5 in and 1.5 d<sub>b</sub> <a href="#c4">04</a></li>
+    <li>Ties #3 up to #10 bars, #4 above; no bar more than 6 in clear from a supported bar <a href="#c4">04</a></li>
+    <li>Spiral at least 3/8 in; clear gap 1 to 3 in <a href="#c3">03</a></li>
+    <li>Braced: k l<sub>u</sub>/r ≤ 34 − 12(M1/M2) ≤ 40; sway: ≤ 22 <a href="#c4">04</a></li>
+  </ul>
+</section>
+
+</Base>
+
+<style is:global>
+  .sim, .predict, .stepper, .guided, .ls-prob { border: 1px solid var(--bdr); border-radius: 10px; background: var(--surf); padding: 1rem; margin: 1rem 0; }
+  .sec h3 { color: var(--txt); margin: 1.6rem 0 .5rem; font-size: 1.05rem; }
+  .sec button, .sec .in, .sim select { font: inherit; font-size: .85rem; background: var(--surf2); color: var(--txt); border: 1px solid var(--bdr2); border-radius: 6px; padding: .35rem .7rem; margin: .2rem .3rem .2rem 0; max-width: 100%; }
+  .sec button { cursor: pointer; }
+  .sec :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .sim label { display: block; font-size: .82rem; color: var(--txt2); margin: .4rem 0; }
+  .sim input[type=range] { width: 100%; }
+  .sim svg { display: block; width: 100%; max-width: 320px; margin: .5rem auto; color: var(--txt2); }
+  .read { font-family: 'Space Mono', monospace; font-size: .8rem; color: var(--txt); white-space: pre-line; }
+  .state { font-weight: 600; color: var(--teal); } .state.bad { color: var(--rust); }
+  .bar { height: 6px; background: var(--amb); border-radius: 3px; min-width: 2px; }
+  .ls-step { border-left: 3px solid var(--teal); padding: .3rem 0 .3rem .8rem; margin: .7rem 0; font-size: .9rem; color: var(--txt2); }
+  .ls-step b { color: var(--txt); } .ls-step .eqn { font-family: 'Space Mono', monospace; font-size: .8rem; color: var(--txt); overflow-wrap: anywhere; }
+  .ls-step .slip { color: var(--amb); }
+  #words .read { overflow-x: auto; white-space: pre; }
+  .sheet li { margin-bottom: .5rem; overflow-wrap: anywhere; } .sheet a { color: var(--teal); }
+</style>
+
+<script>
+// One set of functions drives the simulations, steppers and answer checks.
+const BAR: Record<number, [number, number]> = { 3:[.375,.11], 4:[.5,.2], 6:[.75,.44], 7:[.875,.6], 8:[1,.79], 9:[1.128,1], 10:[1.27,1.27] };
+const fac = (sp: boolean) => sp ? { a: .85, phi: .75 } : { a: .8, phi: .65 };
+const Po = (fc: number, fy: number, Ag: number, As: number) => .85*fc*(Ag-As) + fy*As;
+const phiPn = (fc: number, fy: number, Ag: number, As: number, sp = false) => fac(sp).a*fac(sp).phi*Po(fc,fy,Ag,As);
+const Pu = (D: number, L: number) => Math.max(1.4*D, 1.2*D+1.6*L);
+const AsReq = (P: number, fc: number, fy: number, Ag: number, sp = false) => (P/(fac(sp).a*fac(sp).phi) - .85*fc*Ag)/(fy - .85*fc);
+const AgReq = (P: number, fc: number, fy: number, rho: number, sp = false) => P/(fac(sp).a*fac(sp).phi*(.85*fc*(1-rho)+fy*rho));
+const rhoMin = (D: number, Dc: number, fc: number, fy: number) => .45*((D*D)/(Dc*Dc)-1)*fc/fy;
+const rhoS = (Asp: number, Dc: number, s: number) => 4*Asp/(Dc*s);
+const tie = (db: number, dt: number, h: number) => Math.min(16*db, 48*dt, h);
+const n = (x: number, d = 1) => x.toFixed(d);
+(window as any).col = { Po, phiPn, Pu, AsReq, AgReq, rhoMin, rhoS, tie };
+const sub = (t: string) => t.replace(/([A-Za-zρφεα])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>');
+const el = (tag: string, html = '', cls = '') => { const e = document.createElement(tag); e.innerHTML = html; e.className = cls; return e; };
+const q = <T extends Element = HTMLElement>(s: string) => document.querySelectorAll<T & HTMLElement>(s);
+
+// Predict
+q('.predict').forEach(p => {
+  const out = el('p'); out.setAttribute('aria-live','polite'); p.append(out);
+  p.querySelectorAll('button').forEach((b,i) => b.addEventListener('click', () => {
+    out.textContent = (i === +p.dataset.answer! ? 'Yes. ' : 'Not quite. ') + p.dataset.why;
+  }));
+});
+
+// Steppers: [move, equation, why, check, slip?]
+type S = [string,string,string,string,string?];
+function stepper(box: HTMLElement, steps: S[]) {
+  let k = 1;
+  const list = el('div'); list.setAttribute('aria-live','polite');
+  const draw = () => {
+    list.innerHTML = steps.slice(0,k).map((s,i) => `<div class="ls-step"><b>${i+1}. Move:</b> ${s[0]}<br><b>Equation:</b> <span class="eqn">${s[1]}</span><br><b>Why:</b> ${s[2]}<br><b>Check:</b> ${s[3]}${s[4] ? `<br><span class="slip">Where students slip: ${s[4]}</span>` : ''}</div>`).join('');
+    list.innerHTML = sub(list.innerHTML);
+  };
+  const btn = (t: string, f: () => void) => { const b = el('button', t) as HTMLButtonElement; b.type = 'button'; b.onclick = () => { f(); draw(); }; return b; };
+  box.append(list, btn('Back', () => k = Math.max(1,k-1)), btn('Next', () => k = Math.min(steps.length,k+1)), btn('Show all', () => k = steps.length));
+  draw();
+}
+
+const P0 = Po(4,60,256,6.32), Puo = Pu(250,150), Ag0 = AgReq(Puo,4,60,.02), As0 = AsReq(Puo,4,60,256);
+const rm = rhoMin(18,15,4,60), sMax = 4*.11/(15*rm);
+
+const STEPS: Record<string,S[]> = {
+d1: [
+ ['Give both materials the same strain.','ε_concrete = ε_steel = ε','The bars are bonded to the concrete.','Strain has no units.'],
+ ['Find when the steel yields.','ε_y = f_y / E_s = 60 ksi / 29000 ksi = 0.00207','Hooke\'s law up to yield.','0.00207 < 0.003, so the steel has yielded when the concrete crushes.'],
+ ['Add the force in the concrete.','C_c = 0.85 f′c (A_g − A_st) = 0.85 × 4 ksi × (256 − 6.32) in² = 3.4 × 249.68 = '+n(3.4*249.68)+' kip','Force is stress times area; the bars occupy part of the section.','ksi × in² = kip.','using A_g as the concrete area.'],
+ ['Add the force in the steel.','C_s = f_y A_st = 60 ksi × 6.32 in² = '+n(60*6.32)+' kip','The steel stays at yield stress.','If A_st = 0, this term vanishes and only concrete remains.'],
+ ['Sum them.',`P_o = ${n(3.4*249.68)} + ${n(60*6.32)} = ${n(P0)} kip`,'Vertical equilibrium.',`Second method: 0.85 f′c A_g + A_st (f_y − 0.85 f′c) = 870.4 + 6.32 × 56.6 = ${n(870.4+6.32*56.6)} kip. The two agree. Decision: this is the theoretical strength, not yet a usable one.`],
+],
+d2: [
+ ['Scale the loads up (D = 200 kip, L = 120 kip).',`P_u = larger of 1.4 × 200 = 280 and 1.2 × 200 + 1.6 × 120 = ${n(Pu(200,120),0)} kip`,'ACI load combinations; live load is less predictable, so its factor is bigger.','Larger than the unfactored 320 kip.','adding D + L without factors.'],
+ ['Allow for accidental eccentricity.',`α P_o = 0.80 × ${n(P0)} = ${n(.8*P0)} kip`,'No real load is exactly centred; the code caps a tied column at 80%.','α = 1 would mean a perfect column.'],
+ ['Allow for uncertainty in materials and workmanship.',`φ α P_o = 0.65 × ${n(.8*P0)} = ${n(phiPn(4,60,256,6.32))} kip`,'Strength reduction factor for tied compression members.','Combined factor 0.52.','applying φ but forgetting α.'],
+ ['Compare.',`${n(phiPn(4,60,256,6.32))} kip ≥ ${n(Pu(200,120),0)} kip`,'Design requirement φP_n ≥ P_u.','Decision: the 16 in column with 8 #8 is adequate.'],
+],
+d3: [
+ ['Define the areas: core diameter D_c is measured to the outside of the spiral.','A_ch = π D_c²/4; shell area = A_g − A_ch, with A_g = π h²/4','Only concrete inside the spiral is confined.','If D_c = h there is no shell to lose.'],
+ ['Write the strength lost when the shell spalls.','Loss = 0.85 f′c (A_g − A_ch)','The same column stress as in 01.','ksi × in² = kip.'],
+ ['Find the side pressure f₂ from one turn. Cut the hoop in half and balance it.','2 A_sp f_yt = f₂ D_c s  →  f₂ = 2 A_sp f_yt / (D_c s)','Two cut bar ends, taken to be at yield, resist the pressure on a strip D_c wide and s tall.','Wider pitch s gives less pressure.'],
+ ['Rewrite with the spiral ratio.','ρ_s = A_sp π D_c / (π D_c²/4 × s) = 4 A_sp/(D_c s), so f₂ = ρ_s f_yt / 2','Steel volume over core volume, per pitch.','No spiral gives no pressure. The bar diameter is neglected in the hoop length.'],
+ ['Add the strength gained by the core.','Gain = 4.1 f₂ A_ch = 2.05 ρ_s f_yt A_ch','Tests show confined concrete gains about 4.1 times the side pressure. This is an experimental result.','Gain grows in proportion to ρ_s. The small area of the longitudinal bars is neglected.'],
+ ['Require gain ≥ loss.','ρ_s ≥ (0.85/2.05) (A_g/A_ch − 1) f′c/f_yt = 0.415 (A_g/A_ch − 1) f′c/f_yt','We want no drop in strength after spalling.','ACI rounds 0.415 up to 0.45.','using D_c²/D² upside down.'],
+ ['Apply it: h = 18 in, D_c = 15 in, f′c = 4 ksi, f_yt = 60 ksi, 3/8 in spiral (A_sp = 0.11 in²).',`ρ_min = 0.45 × (324/225 − 1) × 4/60 = 0.45 × 0.44 × 0.0667 = ${n(rm,4)}`,'ACI 318-08 equation 10-5.','A ratio, so no units.'],
+ ['Solve for the pitch.',`s ≤ 4 × 0.11/(15 × ${n(rm,4)}) = ${n(sMax,2)} in; use 2 in (clear gap 1.625 in)`,'ρ_s = 4A_sp/(D_c s).',`At 2 in, ρ_s = ${n(rhoS(.11,15,2),4)} ≥ ${n(rm,4)}. Decision: #3 spiral at 2 in pitch.`],
+],
+d4: [
+ ['Start from the strength check with A_st = ρ_g A_g.','P_u = αφ [0.85 f′c (1 − ρ_g) + f_y ρ_g] A_g','Substitute into the equation from 02.','ρ_g = 0 leaves plain concrete.'],
+ ['Solve for the area.','A_g = P_u / {αφ [0.85 f′c (1 − ρ_g) + f_y ρ_g]}','Algebra.','More steel gives a smaller column.'],
+ ['After choosing a real size, solve for the steel instead.','A_st = (P_u/(αφ) − 0.85 f′c A_g) / (f_y − 0.85 f′c)','A_g is now known.','A negative answer means concrete alone is enough, so use the 1% minimum.','keeping the trial steel after enlarging the column.'],
+],
+open: [
+ ['Factor the loads.',`P_u = 1.2 × 250 + 1.6 × 150 = 300 + 240 = ${n(Puo,0)} kip`,'Gravity combination.','1.4 × 250 = 350 kip is smaller.'],
+ ['Try ρ_g = 0.02 and size.',`A_g = 540 / {0.52 × [3.4 × 0.98 + 60 × 0.02]} = 540 / (0.52 × 4.532) = ${n(Ag0)} in²`,'Tied column.',`√${n(Ag0)} = ${n(Math.sqrt(Ag0))} in, so choose 16 × 16 (256 in²).`],
+ ['Recompute the steel.',`A_st = (540/0.52 − 3.4 × 256)/56.6 = (1038.5 − 870.4)/56.6 = ${n(As0,2)} in²`,'The size is larger than the trial needed.',`ρ_g = ${n(As0/256*100,2)}%, inside 1% to 8%.`],
+ ['Choose bars.',`8 #6: A_st = 8 × 0.44 = 3.52 in²; φP_n = 0.52 × [3.4 × 252.48 + 60 × 3.52] = ${n(phiPn(4,60,256,3.52))} kip`,'Symmetric layout, three bars per face.',`≥ 540 kip. Clear gap = (16 − 2×1.5 − 2×0.375 − 3×0.75)/2 = 5.0 in.`],
+ ['Space the ties.',`#3 ties: 16 × 0.75 = 12; 48 × 0.375 = 18; side = 16; use ${n(tie(.75,.375,16),0)} in`,'Smallest governs.','Middle bars are 5 in clear from corner bars, under the 6 in limit.'],
+ ['Check slenderness.','k l_u/r = 1.0 × 120 in / (0.3 × 16 in) = 25','Braced, with M1/M2 = 0 as given: limit 34.','25 ≤ 34, so it is short. Had it been single curvature with M1 = M2, the limit would be 22 and this column would be slender.'],
+ ['State the design.','16 × 16 in, 8 #6, #3 ties at 12 in (short column)','All checks met.','Decision: 16 × 16, 8 #6, #3 at 12 in.'],
+],
+};
+q('.stepper[data-steps]').forEach(b => stepper(b, STEPS[b.dataset.steps!]));
+
+// Guided problems: each field has the answer, tolerance and named mistakes
+type F = { ask: string, ans: number, tol: number, wrong: [number,string][], alt?: number, then?: string };
+const GUIDES: Record<string,{ intro: string, f: F[] }> = {
+g1: { intro: 'Your turn: 14 × 14 in, 8 #7 (A_st = 4.80 in²), f′c = 4 ksi, f_y = 60 ksi.', f: [
+ { ask: 'Concrete area (in²)', ans: 191.2, tol: .1, wrong: [[196,'That is the gross area. Subtract the bars.']] },
+ { ask: 'P_o (kip)', ans: Po(4,60,196,4.8), tol: 1, wrong: [[.85*4*196+288,'You counted the bar area twice: use A_g − A_st.'],[4*191.2+288,'You used f′c instead of 0.85 f′c.']] } ] },
+g2: { intro: 'Same column with ties. D = 150 kip, L = 100 kip.', f: [
+ { ask: 'P_u (kip)', ans: 340, tol: .5, wrong: [[250,'These are unfactored loads.'],[210,'1.4D is smaller here. Take the larger combination.']] },
+ { ask: 'φP_n,max (kip)', ans: phiPn(4,60,196,4.8), tol: 1, wrong: [[.65*Po(4,60,196,4.8),'You forgot α = 0.80.'],[.8*Po(4,60,196,4.8),'You forgot φ = 0.65.'],[phiPn(4,60,196,4.8,true),'Those are spiral factors. This column is tied.']] } ] },
+g3: { intro: '20 in circular column, core 17 in, f′c = 4 ksi, f_yt = 60 ksi, #3 spiral.', f: [
+ { ask: 'Minimum ρ_s', ans: rhoMin(20,17,4,60), tol: .0002, wrong: [[.45*(20/17-1)*4/60,'Square the diameters: areas, not lengths.']] },
+ { ask: 'Largest pitch s (in)', ans: 4*.11/(17*rhoMin(20,17,4,60)), tol: .03, wrong: [[.11/(17*rhoMin(20,17,4,60)),'You dropped the 4 in ρ_s = 4A_sp/(D_c s).']] } ] },
+g4: { intro: '12 × 20 in tied column with #9 bars and #3 ties, clear height 11 ft, braced, k = 1, M1/M2 = 0. Is it short?', f: [
+ { ask: 'Tie spacing (in)', ans: tie(1.128,.375,12), tol: .1, wrong: [[18,'48 tie diameters is not the smallest.'],[18.05,'16 bar diameters is not the smallest.'],[20,'Use the least dimension, 12 in.']] },
+ { ask: 'k l_u / r about the weak side', ans: 132/3.6, alt: 132/(12/Math.sqrt(12)), tol: .2, then: 'That is more than the limit of 34, so this column is slender and today\'s method does not apply.', wrong: [[22,'You used the 20 in side. Buckling is about the weak side.'],[11/3.6,'Convert feet to inches.']] } ] },
+};
+q('.guided').forEach(box => {
+  const g = GUIDES[box.dataset.guide!]; box.append(el('p', '<strong>Do it.</strong> ' + sub(g.intro)));
+  g.f.forEach(f => {
+    const lab = el('label', sub(f.ask) + ' '), inp = el('input','','in') as HTMLInputElement, b = el('button','Check') as HTMLButtonElement, out = el('p');
+    inp.type = 'number'; inp.step = 'any'; b.type = 'button'; out.setAttribute('aria-live','polite');
+    b.onclick = () => {
+      const v = parseFloat(inp.value);
+      const hit = [...f.wrong].sort((x,y) => Math.abs(v-x[0])-Math.abs(v-y[0])).find(w => Math.abs(v-w[0]) <= Math.max(f.tol, .001*Math.abs(w[0])));
+      out.innerHTML = sub(isNaN(v) ? 'Enter a number first.' : Math.abs(v-f.ans) <= f.tol || (f.alt !== undefined && Math.abs(v-f.alt) <= f.tol) ? 'Correct.' + (f.then ? ' ' + f.then : '') : hit ? hit[1] : v > f.ans ? 'Too high. Check your units and which areas and factors you used.' : 'Too low. Check for a missing term.');
+    };
+    lab.append(inp); box.append(lab, b, out);
+  });
+});
+
+// Simulations
+type V = Record<string,number>;
+type Sim = { c: [string,string,number,number,number,number][], run: (v: V) => { text: string, state: string, bad: boolean, svg: string, key: number }, keyName: string, goal: string, met: (v: V) => boolean };
+const rect = (x:number,y:number,w:number,h:number,extra='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-width="2" ${extra}/>`;
+const txt = (x:number,y:number,t:string) => `<text x="${x}" y="${y}" fill="currentColor" font-size="11" text-anchor="middle">${t}</text>`;
+const dots = (cx:number,cy:number,half:number,num:number) => { const m = Math.ceil(num/4); let o=''; for (let i=0;i<m;i++){ const t=-half+2*half*i/m; for (const [x,y] of [[t,-half],[half,t],[-t,half],[-half,-t]]) o+=`<circle cx="${cx+x}" cy="${cy+y}" r="4" fill="var(--amb)"/>`; } return o; };
+const SIMS: Record<string,Sim> = {
+share: { c: [['e','Strain (thousandths)',0,3.5,.05,1],['fy','Steel yield f_y (ksi)',40,80,20,60],['As','Steel area (in²)',2.32,20.32,.5,6.32]], keyName: 'total force',
+  run: v => { const e=v.e/1000, fs=Math.min(29000*e,v.fy), r=e/.002, fc=e<=.002 ? 3.4*(2*r-r*r) : 3.4, crush=v.e>3, P=crush?0:fc*(256-v.As)+fs*v.As;
+    return { key: P, bad: crush, state: crush ? 'CRUSHED: past 0.003 the concrete has failed.' : fs>=v.fy ? 'Steel has yielded; concrete still holds.' : 'Both still below their limits.',
+    text: `Steel stress ${n(fs)} ksi\nConcrete stress ${n(crush?0:fc,2)} ksi\nTotal force ${n(P,0)} kip`,
+    svg: rect(110,20+v.e*6,100,160-v.e*6) + (crush ? `<path d="M110 80L210 140M210 70L110 150" stroke="var(--rust)" stroke-width="3"/>` : dots(160,100+v.e*3,32,8)) + txt(160,196,'shortening exaggerated') }; },
+  goal: 'Find a setting where the concrete is at full stress (strain 2.0 to 3.0) but the steel has not yielded.', met: v => v.e>=2 && v.e<=3 && 29*v.e < v.fy },
+strength: { c: [['P','Factored load P_u (kip)',100,1200,10,400],['h','Square side (in)',12,24,1,16],['As','Steel area (in²)',2.32,16.32,.5,6.32],['sp','Ties = 0, spiral = 1',0,1,1,0]], keyName: 'design strength',
+  run: v => { const Ag=v.h*v.h, c=phiPn(4,60,Ag,v.As,!!v.sp), u=v.P/c, bad=u>1, rho=v.As/Ag;
+    const illegal = rho<.01||rho>.08;
+    return { key: c, bad: bad||illegal, state: (bad ? 'FAILS: load exceeds design strength.' : illegal ? 'Strong enough.' : 'OK.') + (illegal ? ' NOT ALLOWED: steel ratio outside 1% to 8%.' : ''),
+    text: `φP_n,max ${n(c,0)} kip\nP_u ${n(v.P,0)} kip\nDemand/capacity ${n(u,2)}`,
+    svg: rect(120,40,80,130, bad?'transform="skewX(4)"':'') + `<path d="M160 5v30m-6-8 6 8 6-8" stroke="${bad?'var(--rust)':'var(--teal)'}" stroke-width="${1+v.P/200}" fill="none"/>` + (bad?`<path d="M125 90l25 15-15 15 30 20" stroke="var(--rust)" stroke-width="3" fill="none"/>`:'') + txt(160,188,v.sp?'spiral':'tied') }; },
+  goal: 'Find a setting where a tied column fails but the same settings pass with a spiral.', met: v => !v.sp && v.As>=.01*v.h*v.h && v.As<=.08*v.h*v.h && v.P>phiPn(4,60,v.h*v.h,v.As) && v.P<=phiPn(4,60,v.h*v.h,v.As,true) },
+spiral: { c: [['h','Column diameter h (in)',14,30,1,18],['s','Pitch s (in)',1.25,6,.125,2],['bar','Spiral bar number',3,4,1,3]], keyName: 'core gain',
+  run: v => { const Dc=v.h-3, Ag=Math.PI*v.h*v.h/4, A=Math.PI*Dc*Dc/4, rs=rhoS(BAR[v.bar][1],Dc,v.s), loss=3.4*(Ag-A), gain=2.05*rs*60*A, need=rhoMin(v.h,Dc,4,60), clear=v.s-BAR[v.bar][0], bad=rs<need;
+    let coil=''; for (let y=30;y<170;y+=v.s*8) coil+=`<path d="M${160-Dc*3} ${y}q${Dc*3} ${bad?18:8} ${Dc*6} 0" stroke="var(--amb)" stroke-width="2" fill="none"/>`;
+    const gap = clear<1||clear>3;
+    return { key: gain, bad: bad||gap, state: (!bad?'Core gain covers the lost shell.':gain>=loss?'The gain replaces the shell, but ρ_s is below the ACI minimum.':'NOT ENOUGH: strength drops when the cover spalls.') + (gap?' NOT ALLOWED: clear gap is outside 1 to 3 in.':''),
+    text: `ρ_s ${n(rs,4)} (min ${n(need,4)})\nShell lost ${n(loss,0)} kip\nCore gain ${n(gain,0)} kip\nClear gap ${n(clear,2)} in`,
+    svg: rect(160-v.h*3,30,v.h*6,140, bad?'stroke-dasharray="6 5"':'') + coil + (bad?`<path d="M${160-v.h*3} 70q-20 30 0 60M${160+v.h*3} 70q20 30 0 60" stroke="var(--rust)" stroke-width="3" fill="none"/>`:'') }; },
+  goal: 'Using a #4 bar, find a pitch that passes the ratio and has a clear gap between 2 and 3 in.', met: v => v.bar===4 && rhoS(.2,v.h-3,v.s)>=rhoMin(v.h,v.h-3,4,60) && v.s-.5>=2 && v.s-.5<=3 },
+size: { c: [['h','Square side (in)',10,26,1,18],['P','Factored load P_u (kip)',200,1200,20,540],['fc','f′c (ksi)',3,6,.5,4]], keyName: 'steel ratio demanded',
+  run: v => { const Ag=v.h*v.h, raw=AsReq(v.P,v.fc,60,Ag), As=Math.max(raw,.01*Ag), rho=raw/Ag, bad=rho>.08, num=4*Math.max(1,Math.ceil(As/.79/4)), side=num/4+1, gap=(v.h-3-.75-side)/(side-1), nofit=gap<1.5 || num*.79/Ag>.08;
+    return { key: raw/Ag, bad: bad||nofit, state: bad?'TOO SMALL: needs more than 8% steel.':nofit?'These #8 bars do not fit. Enlarge the column.':rho<.01?'Concrete is generous: the 1% minimum governs.':rho>.04?'Legal but crowded at splices.':'Comfortable.',
+    text: `A_st used ${n(As,2)} in²\nρ_g ${n(As/Ag*100,2)}%\nSketch: ${bad||nofit?'no layout that fits':num+' #8, clear gap '+n(gap,2)+' in'}`,
+    svg: rect(160-v.h*3.5,100-v.h*3.5,v.h*7,v.h*7) + (bad||nofit?`<path d="M135 75l50 50M185 75l-50 50" stroke="var(--rust)" stroke-width="4"/>`:dots(160,100,v.h*3.5-12,num)) }; },
+  goal: 'For P_u = 800 kip, find a size and concrete strength with steel between 1% and 2%.', met: v => { const r=AsReq(v.P,v.fc,60,v.h*v.h)/(v.h*v.h); return v.P===800 && r>=.01 && r<=.02; } },
+};
+q('.sim').forEach(box => {
+  const s = SIMS[box.dataset.sim!], inputs: HTMLInputElement[] = [];
+  const pic = document.createElementNS('http://www.w3.org/2000/svg','svg'); pic.setAttribute('viewBox','0 0 320 200'); pic.setAttribute('role','img'); pic.setAttribute('aria-label','Column diagram; values are listed below');
+  const state = el('p','','state'), read = el('p','','read'), sens = el('div'), chal = el('p', '<strong>Challenge:</strong> ' + sub(s.goal) + ' <span></span>');
+  state.setAttribute('aria-live','polite');
+  const vals = (): V => Object.fromEntries(s.c.map((c,i) => [c[0], +inputs[i].value]));
+  const draw = () => {
+    const v = vals(), r = s.run(v);
+    pic.innerHTML = r.svg; read.innerHTML = sub(r.text); state.innerHTML = sub(r.state); state.classList.toggle('bad', r.bad);
+    s.c.forEach((c,i) => inputs[i].previousElementSibling!.innerHTML = sub(`${c[1]}: ${+inputs[i].value}`));
+    chal.querySelector('span')!.textContent = s.met(v) ? 'Solved.' : 'Not yet.';
+    const eff = s.c.map(c => { const move = (c[3]-c[2])*.1; const step = Math.max(c[4], Math.round(move/c[4])*c[4]); return { label: c[1], d: Math.max(...[-step,step].map(x => v[c[0]]+x).filter(x => x>=c[2] && x<=c[3]).map(x => Math.abs(s.run({ ...v, [c[0]]: x }).key - r.key))) }; }).sort((a,b) => b.d-a.d);
+    const max = eff[0].d || 1;
+    sens.innerHTML = `<p class="small">Sensitivity: change in ${s.keyName} when each input moves about a tenth of its range (longest bar matters most)</p>` + eff.map(e => `<div class="small">${sub(e.label)}<div class="bar" style="width:${e.d/max*100}%"></div></div>`).join('');
+  };
+  s.c.forEach(c => {
+    const lab = el('label'), name = el('span'), i = el('input') as HTMLInputElement;
+    i.type = 'range'; i.min = String(c[2]); i.max = String(c[3]); i.step = String(c[4]); i.value = String(c[5]); i.addEventListener('input', draw);
+    lab.append(name, i); box.append(lab); inputs.push(i);
+  });
+  const reset = el('button','Reset') as HTMLButtonElement; reset.type = 'button'; reset.onclick = () => { s.c.forEach((c,i) => inputs[i].value = String(c[5])); draw(); };
+  box.append(reset, pic, state, read, chal, sens); draw();
+});
+
+// Practice problems
+const sp20 = Po(5,60,Math.PI*400/4,8), rm5 = rhoMin(22,19,4,60);
+const PROBS: [string,string,S[]][] = [
+['Recognise: a circular column has separate circular ties. Which α and φ?','Judging by shape instead of transverse steel.',[['Identify the transverse steel.','α = 0.80, φ = 0.65','Separate hoops are ties.','Combined 0.52.']]],
+['Squash load: 18 × 18 in, 8 #9 (8.00 in²), f′c = 4 ksi, f_y = 60 ksi.','Counting bar area as concrete.',[['Concrete force.','3.4 × (324 − 8) = '+n(3.4*316)+' kip','0.85 f′c on net area.','kip.'],['Add steel.',`${n(3.4*316)} + 60 × 8 = ${n(Po(4,60,324,8))} kip`,'Equilibrium.','Decision: P_o, before any reduction.']]],
+['Check a spiral column: 20 in diameter, 8 #9, f′c = 5 ksi, f_y = 60 ksi, D = 300, L = 250 kip. It is short.','Using tied factors.',[['Factor loads.',`P_u = 360 + 400 = ${n(Pu(300,250),0)} kip`,'Gravity combination.','Exceeds 1.4D = 420.'],['Squash load.',`A_g = 314.16 in²; P_o = 4.25 × 306.16 + 480 = ${n(sp20)} kip`,'0.85 × 5 = 4.25 ksi.','kip.'],['Reduce.',`φP_n = 0.85 × 0.75 × ${n(sp20)} = ${n(.6375*sp20)} kip ≥ 760`,'Spiral factors.','Decision: adequate, provided the spiral meets 03.']]],
+['Spiral design: 22 in column, core 19 in, f′c = 4 ksi, f_yt = 60 ksi, #3 spiral.','Forgetting the clear gap check.',[['Minimum ratio.',`ρ_min = 0.45 × (484/361 − 1) × 4/60 = ${n(rm5,4)}`,'Gain must cover loss.','No units.'],['Pitch.',`s ≤ 0.44/(19 × ${n(rm5,4)}) = ${n(.44/(19*rm5),2)} in; use 2.25 in`,'ρ_s = 4A_sp/(D_c s).','Clear gap 1.875 in, within 1 to 3. Decision: #3 at 2.25 in.']]],
+['Design a short tied square column for P_u = 800 kip, f′c = 4 ksi, f_y = 60 ksi, trial ρ_g = 0.025.','Not recomputing steel after rounding.',[['Trial area.',`A_g = 800/(0.52 × (3.4 × 0.975 + 1.5)) = ${n(AgReq(800,4,60,.025))} in²`,'From 04.','Side 17.9, use 18 in.'],['Steel.',`A_st = (800/0.52 − 3.4 × 324)/56.6 = ${n(AsReq(800,4,60,324),2)} in²`,'Actual size.','Use 8 #9 = 8.00 in² (2.47%).'],['Ties.',`#3: min(18.05, 18, 18) = ${n(tie(1.128,.375,18),0)} in`,'Smallest governs.','Clear gap (18 − 3 − 0.75 − 3 × 1.128)/2 = 5.43 in ≤ 6. Decision: 18 × 18, 8 #9, #3 at 18 in.']]],
+['Multi-concept: 14 × 14 tied column, 8 #8 (6.32 in²), f′c = 4, f_y = 60 ksi, braced, k = 1, l_u = 9 ft, M1/M2 = +0.5. D = 180 kip. Largest L?','Skipping slenderness.',[['Slenderness.','108/(0.3 × 14) = 25.7; limit 34 − 12 × 0.5 = 28','Braced rule.','Short, so today\'s method applies.'],['Strength.',`φP_n = 0.52 × (3.4 × 189.68 + 379.2) = ${n(phiPn(4,60,196,6.32))} kip`,'Tied.','ρ_g = 3.2%.'],['Solve for L.',`L = (${n(phiPn(4,60,196,6.32))} − 1.2 × 180)/1.6 = ${n((phiPn(4,60,196,6.32)-216)/1.6)} kip`,'Set P_u = φP_n.','1.4D = 252 does not govern. Decision: L can be at most this.']]],
+];
+PROBS.forEach(([ask,slip,steps],i) => {
+  const d = el('details','','ls-prob'), box = el('div');
+  d.append(el('summary', sub(`<strong>${i+1}.</strong> ${ask}`)), el('p', sub('Marks are lost by: '+slip)), box); stepper(box, steps);
+  document.getElementById('problems')!.append(d);
+});
+</script>
